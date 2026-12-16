@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual directions · Tideline Learning Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:opsz,wght@9..144,400&family=IBM+Plex+Mono:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --teal: #0F766E; --gold: #FBBF24; --ink: #1C1F1E; --muted: #4D5452; --line: #D9DCDB; --bg: #F7F7F5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 'Inter', system-ui, sans-serif; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 56px 28px 80px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+  h1 { font-size: clamp(32px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 10px 0 14px; }
+  .intro { max-width: 44em; color: var(--muted); margin: 0 0 12px; }
+  .base { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin: 0 0 40px; }
+  .base span { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+  .dir { background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .dir:hover { border-color: var(--ink); }
+  .preview { height: 220px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .preview .h { font-size: 30px; line-height: 1.05; }
+  .preview .row { display: flex; gap: 8px; align-items: center; }
+  .pbtn { font: 500 13px/1 'Inter', sans-serif; padding: 10px 14px; }
+
+  /* Mini previews, each in its own direction's language */
+  .p1 { background: #FAF8F3; color: #1F2421; }
+  .p1 .h { font-family: 'Fraunces', serif; font-weight: 400; }
+  .p1 .h em { color: #0F766E; }
+  .p1 .rule { width: 40px; height: 3px; background: #FBBF24; }
+  .p1 .b1 { background: #0F766E; color: #FFFFFF; border-radius: 2px; }
+  .p1 .b2 { color: #0F766E; border: 1px solid #0F766E; border-radius: 2px; }
+
+  .p2 { background: #FFFBF0; color: #1A1A1A; }
+  .p2 .h { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 34px; }
+  .p2 .h span { background: #FBBF24; border-radius: 6px; padding: 0 4px; }
+  .p2 .pbtn { border: 2.5px solid #1A1A1A; border-radius: 999px; font-weight: 700; }
+  .p2 .b1 { background: #0F766E; color: #FFFFFF; }
+  .p2 .b2 { background: #FBBF24; color: #1A1A1A; }
+
+  .p3 { background-color: #F5F6F6; color: #101918; background-image: linear-gradient(#D3D9D8 1px, transparent 1px), linear-gradient(90deg, #D3D9D8 1px, transparent 1px); background-size: 20px 20px; }
+  .p3 .h { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 24px; letter-spacing: -0.03em; background: #FFFFFF; border: 1px solid #D3D9D8; padding: 12px; border-radius: 4px; }
+  .p3 .pbtn { border-radius: 4px; }
+  .p3 .b1 { background: #0F766E; color: #FFFFFF; }
+  .p3 .b2 { background: #FFFFFF; color: #101918; border: 1px solid #101918; }
+  .p3 .badge { font: 600 11px/1 'IBM Plex Mono', monospace; text-transform: uppercase; background: #FBBF24; color: #101918; padding: 5px 7px; border-radius: 3px; }
+
+  .info { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .info h2 { font-size: 20px; margin: 0; font-weight: 600; }
+  .info h2 small { display: block; font-size: 13px; font-weight: 600; color: var(--teal); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+  .info p { margin: 0; color: var(--muted); font-size: 15px; }
+  .info dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; }
+  .info dt { color: var(--muted); }
+  .info dd { margin: 0; }
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; }
+  .chips code { font-size: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; }
+  .chips i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid #8A918F; }
+  .go { margin-top: auto; align-self: flex-start; font-weight: 600; color: #FFFFFF; background: var(--teal); text-decoration: none; padding: 11px 16px; border-radius: 4px; }
+  .go:hover { background: var(--ink); }
+
+  .compare { margin-top: 56px; }
+  .compare h2 { font-size: 22px; margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid var(--line); font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  tbody th { font-weight: 600; width: 18%; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+  @media (max-width: 700px) { table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">Tideline Learning Studio · Brand exploration</div>
+  <h1>Three visual directions</h1>
+  <p class="intro">Each sample uses the same copy and the same parts (heading, paragraph, primary and secondary buttons, a card, and a quiz answer choice) so you can compare the look and feel side by side. All three use the brand colors, Inter for body text, one recommended heading font, and a small set of neutrals. Every text pair meets WCAG AA, and each page shows its own contrast checks.</p>
+  <p class="base">
+    <span><i class="dot" style="background:#0F766E"></i>Deep teal #0F766E</span>
+    <span><i class="dot" style="background:#FBBF24"></i>Warm gold #FBBF24</span>
+    <span>Body font: Inter</span>
+  </p>
+
+  <div class="grid">
+    <article class="dir">
+      <div class="preview p1" aria-hidden="true">
+        <div class="h">Lessons that land, <em>one clear idea</em> at a time.</div>
+        <div class="rule"></div>
+        <div class="row"><span class="pbtn b1">Start a module</span><span class="pbtn b2">Browse</span></div>
+      </div>
+      <div class="info">
+        <h2><small>Direction 1</small>Calm and editorial</h2>
+        <p>Warm paper, a bookish serif, generous space, and gold used only as a quiet accent. Feels like a trusted textbook.</p>
+        <dl>
+          <dt>Heading</dt><dd>Fraunces</dd>
+          <dt>Body</dt><dd>Inter</dd>
+          <dt>Colors</dt><dd class="chips">
+            <code><i style="background:#0F766E"></i>#0F766E</code><code><i style="background:#FBBF24"></i>#FBBF24</code><code><i style="background:#FAF8F3"></i>#FAF8F3</code><code><i style="background:#FFFFFF"></i>#FFFFFF</code><code><i style="background:#1F2421"></i>#1F2421</code><code><i style="background:#4F5753"></i>#4F5753</code><code><i style="background:#DDD7CB"></i>#DDD7CB</code>
+          </dd>
+        </dl>
+        <a class="go" href="1-calm-editorial.html">View direction 1</a>
+      </div>
+    </article>
+
+    <article class="dir">
+      <div class="preview p2" aria-hidden="true">
+        <div class="h">Lessons that <span>land</span>.</div>
+        <div class="row"><span class="pbtn b1">Start a module</span><span class="pbtn b2">Browse</span></div>
+      </div>
+      <div class="info">
+        <h2><small>Direction 2</small>Bold and playful</h2>
+        <p>Big chunky headlines, thick ink outlines, rounded shapes, and large blocks of teal and gold. Feels energetic and classroom-friendly.</p>
+        <dl>
+          <dt>Heading</dt><dd>Bricolage Grotesque</dd>
+          <dt>Body</dt><dd>Inter</dd>
+          <dt>Colors</dt><dd class="chips">
+            <code><i style="background:#0F766E"></i>#0F766E</code><code><i style="background:#FBBF24"></i>#FBBF24</code><code><i style="background:#FFFBF0"></i>#FFFBF0</code><code><i style="background:#FFFFFF"></i>#FFFFFF</code><code><i style="background:#1A1A1A"></i>#1A1A1A</code><code><i style="background:#45403A"></i>#45403A</code>
+          </dd>
+        </dl>
+        <a class="go" href="2-bold-playful.html">View direction 2</a>
+      </div>
+    </article>
+
+    <article class="dir">
+      <div class="preview p3" aria-hidden="true">
+        <div class="h">Lessons that land.</div>
+        <div class="row"><span class="pbtn b1">Start a module</span><span class="pbtn b2">Browse</span><span class="badge">In review</span></div>
+      </div>
+      <div class="info">
+        <h2><small>Direction 3</small>Clean and technical</h2>
+        <p>A monospace heading font, a fine grid, square corners, and metadata on show. Gold marks status. Feels precise, like a well-made tool.</p>
+        <dl>
+          <dt>Heading</dt><dd>IBM Plex Mono</dd>
+          <dt>Body</dt><dd>Inter</dd>
+          <dt>Colors</dt><dd class="chips">
+            <code><i style="background:#0F766E"></i>#0F766E</code><code><i style="background:#FBBF24"></i>#FBBF24</code><code><i style="background:#F5F6F6"></i>#F5F6F6</code><code><i style="background:#FFFFFF"></i>#FFFFFF</code><code><i style="background:#101918"></i>#101918</code><code><i style="background:#4A5553"></i>#4A5553</code><code><i style="background:#D3D9D8"></i>#D3D9D8</code>
+          </dd>
+        </dl>
+        <a class="go" href="3-clean-technical.html">View direction 3</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="compare" aria-labelledby="cmp">
+    <h2 id="cmp">At a glance</h2>
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">1 · Calm and editorial</th><th scope="col">2 · Bold and playful</th><th scope="col">3 · Clean and technical</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Best for</th><td>Teacher guides, long-form courses, reports</td><td>K–12 classroom tools, onboarding, events</td><td>Authoring tools, dashboards, corporate L&amp;D</td></tr>
+        <tr><th scope="row">Teal’s role</th><td>Links, labels, primary button</td><td>Big color blocks, primary button</td><td>Actions, selection, progress</td></tr>
+        <tr><th scope="row">Gold’s role</th><td>Thin accent rules only</td><td>Highlights, secondary button, selected state</td><td>Status badges and small markers</td></tr>
+        <tr><th scope="row">Shape</th><td>Hairlines, near-square corners</td><td>Pills, 28px rounding, 3px ink outlines</td><td>4px corners, 1px lines, grid</td></tr>
+        <tr><th scope="row">Gold text rule</th><td colspan="3">Gold is never used for text on light backgrounds, and white is never put on gold. Gold always takes dark ink text.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">These are samples for choosing a direction, not the finished brand kit.</p>
+  </section>
+</main>
+</body>
+</html>

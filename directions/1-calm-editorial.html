@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 1: Calm and Editorial · Tideline Learning Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0F766E;
+    --gold: #FBBF24;
+    --paper: #FAF8F3;
+    --surface: #FFFFFF;
+    --ink: #1F2421;
+    --muted: #4F5753;
+    --rule: #DDD7CB;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.65 var(--sans);
+  }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  .topbar {
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 16px; }
+  .wordmark { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .wordmark span { color: var(--teal); }
+  .topbar nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .topbar nav a { color: var(--muted); text-decoration: none; }
+  .topbar nav a:hover, .topbar nav a[aria-current] { color: var(--ink); text-decoration: underline; }
+
+  .label {
+    font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; padding: 72px 0 64px; align-items: start; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; gap: 48px; } }
+
+  h1 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 58px);
+    line-height: 1.08; letter-spacing: -0.01em; margin: 16px 0 24px;
+    font-variation-settings: 'opsz' 144;
+  }
+  h1 em { font-style: italic; color: var(--teal); }
+  .gold-rule { width: 56px; height: 4px; background: var(--gold); border: 0; margin: 0 0 28px; }
+  .lede { max-width: 34em; color: var(--muted); margin: 0 0 36px; }
+
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font: 500 15px/1 var(--sans); padding: 15px 24px; border-radius: 2px; cursor: pointer;
+    text-decoration: none; display: inline-block; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--teal); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--ink); color: #FFFFFF; }
+  .btn-secondary { background: transparent; color: var(--teal); border-color: var(--teal); }
+  .btn-secondary:hover { color: var(--ink); border-color: var(--ink); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--gold);
+    padding: 28px 28px 24px;
+  }
+  .card h2 { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.25; margin: 10px 0 12px; }
+  .card p { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+  .card .meta { display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 14px; color: var(--muted); }
+  .card .meta a { font-weight: 500; }
+
+  .quiz { margin-top: 32px; }
+  .quiz fieldset { border: 0; margin: 0; padding: 0; }
+  .quiz legend { font-family: var(--serif); font-size: 20px; line-height: 1.35; margin-bottom: 16px; padding: 0; }
+  .option {
+    display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: baseline;
+    padding: 14px 4px; border-bottom: 1px solid var(--rule); cursor: pointer; font-size: 16px;
+  }
+  .option:first-of-type { border-top: 1px solid var(--rule); }
+  .option input { position: absolute; opacity: 0; pointer-events: none; }
+  .option .letter { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--muted); }
+  .option:hover .text { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+  .option:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .option:has(input:checked) { box-shadow: inset 3px 0 0 var(--teal); padding-left: 14px; }
+  .option:has(input:checked) .letter { color: var(--teal); font-weight: 600; }
+  .option:has(input:checked) .text { font-weight: 500; }
+  .feedback { display: none; margin: 16px 0 0; font-size: 15px; color: var(--ink); padding-left: 14px; border-left: 3px solid var(--gold); }
+  .quiz:has(#q1-c:checked) .feedback.right { display: block; }
+  .quiz:has(input:checked):not(:has(#q1-c:checked)) .feedback.wrong { display: block; }
+
+  /* Spec */
+  .spec { border-top: 1px solid var(--rule); padding: 56px 0 80px; }
+  .spec h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; margin: 8px 0 32px; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  @media (max-width: 860px) { .spec-grid { grid-template-columns: 1fr; } }
+  .spec h3 { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  .font-row { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .font-row .sample { font-size: 28px; line-height: 1.2; }
+  .font-row .detail { font-size: 14px; color: var(--muted); }
+  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+  .swatch .chip { height: 64px; border: 1px solid var(--rule); }
+  .swatch strong { display: block; font-size: 14px; margin-top: 8px; }
+  .swatch code { font-size: 13px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 32px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; color: var(--muted); }
+  td code { font-size: 13px; }
+  .pair { display: inline-block; padding: 2px 8px; border: 1px solid var(--rule); font-weight: 600; }
+  @media (max-width: 700px) { table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Tideline <span>Learning Studio</span></a>
+    <nav aria-label="Directions">
+      <a href="index.html">All directions</a>
+      <a href="1-calm-editorial.html" aria-current="page">1 Calm</a>
+      <a href="2-bold-playful.html">2 Bold</a>
+      <a href="3-clean-technical.html">3 Technical</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="label">Direction 1 · Calm and editorial</div>
+      <h1>Lessons that land, <em>one clear idea</em> at a time.</h1>
+      <hr class="gold-rule">
+      <p class="lede">Tideline Learning Studio builds learning tools for teachers, instructional designers, and corporate trainers. We cut the clutter so the idea gets through, and we make it easy to check what people actually understood.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#">Start a module</a>
+        <a class="btn btn-secondary" href="#">Browse the library</a>
+      </div>
+    </div>
+
+    <div>
+      <article class="card">
+        <div class="label">Module 3 · Assessment design</div>
+        <h2>Writing questions that reveal thinking</h2>
+        <p>Move past recall. Learn to write prompts that show whether someone can use an idea, not just repeat it.</p>
+        <div class="meta"><span>25 min · Instructional designers</span><a href="#">Open</a></div>
+      </article>
+
+      <form class="quiz" onsubmit="return false">
+        <fieldset>
+          <legend>A learner can recite a definition but can’t apply it. Which question would show that?</legend>
+          <label class="option"><input type="radio" name="q1" id="q1-a"><span class="letter">a</span><span class="text">What is the definition of formative assessment?</span></label>
+          <label class="option"><input type="radio" name="q1" id="q1-b"><span class="letter">b</span><span class="text">True or false: formative assessment is always graded.</span></label>
+          <label class="option"><input type="radio" name="q1" id="q1-c" checked><span class="letter">c</span><span class="text">Here’s a lesson plan. Where would you add a quick check, and why?</span></label>
+        </fieldset>
+        <p class="feedback right" role="status">Correct. Asking someone to apply an idea to a new case shows whether they understand it.</p>
+        <p class="feedback wrong" role="status">Not quite. This one can be answered from memory alone.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="spec1">
+    <div class="label">Specification</div>
+    <h2 id="spec1">Fonts and colors in this direction</h2>
+    <div class="spec-grid">
+      <div>
+        <h3>Fonts</h3>
+        <div class="font-row">
+          <div class="sample" style="font-family: var(--serif)">Fraunces</div>
+          <div class="detail">Headings · Regular 400 and Semibold 600 · Google Fonts</div>
+        </div>
+        <div class="font-row">
+          <div class="sample" style="font-family: var(--sans)">Inter</div>
+          <div class="detail">Body, buttons, labels · 400, 500, 600 · Google Fonts</div>
+        </div>
+        <p style="font-size:15px;color:var(--muted)">Why Fraunces: a soft, bookish serif gives the calm, considered tone of a good textbook, and it pairs well with Inter’s neutral sans.</p>
+      </div>
+      <div>
+        <h3>Colors</h3>
+        <ul class="swatches">
+          <li class="swatch"><div class="chip" style="background:#0F766E"></div><strong>Deep teal</strong><code>#0F766E</code></li>
+          <li class="swatch"><div class="chip" style="background:#FBBF24"></div><strong>Warm gold</strong><code>#FBBF24</code></li>
+          <li class="swatch"><div class="chip" style="background:#FAF8F3"></div><strong>Paper</strong><code>#FAF8F3</code></li>
+          <li class="swatch"><div class="chip" style="background:#FFFFFF"></div><strong>Surface</strong><code>#FFFFFF</code></li>
+          <li class="swatch"><div class="chip" style="background:#1F2421"></div><strong>Ink</strong><code>#1F2421</code></li>
+          <li class="swatch"><div class="chip" style="background:#4F5753"></div><strong>Muted ink</strong><code>#4F5753</code></li>
+          <li class="swatch"><div class="chip" style="background:#DDD7CB"></div><strong>Rule</strong><code>#DDD7CB</code></li>
+        </ul>
+      </div>
+    </div>
+    <table>
+      <caption class="label" style="text-align:left;padding-bottom:8px">Contrast checks (WCAG AA)</caption>
+      <thead><tr><th>Pair</th><th>Used for</th><th>Colors</th><th>Ratio</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr data-fg="#1F2421" data-bg="#FAF8F3"><td><span class="pair" style="color:#1F2421;background:#FAF8F3">Aa</span></td><td>Body text, headings</td><td><code>#1F2421 on #FAF8F3</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#4F5753" data-bg="#FAF8F3"><td><span class="pair" style="color:#4F5753;background:#FAF8F3">Aa</span></td><td>Secondary text</td><td><code>#4F5753 on #FAF8F3</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#0F766E" data-bg="#FAF8F3"><td><span class="pair" style="color:#0F766E;background:#FAF8F3">Aa</span></td><td>Labels, links, outline button</td><td><code>#0F766E on #FAF8F3</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#0F766E" data-bg="#FFFFFF"><td><span class="pair" style="color:#0F766E;background:#FFFFFF">Aa</span></td><td>Card label and link</td><td><code>#0F766E on #FFFFFF</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#FFFFFF" data-bg="#0F766E"><td><span class="pair" style="color:#FFFFFF;background:#0F766E">Aa</span></td><td>Primary button</td><td><code>#FFFFFF on #0F766E</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#FFFFFF" data-bg="#1F2421"><td><span class="pair" style="color:#FFFFFF;background:#1F2421">Aa</span></td><td>Primary button, hover</td><td><code>#FFFFFF on #1F2421</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--muted);margin-top:16px">Gold appears only as decoration here (rules and accent bars), never as text, so it carries no contrast requirement.</p>
+  </section>
+</main>
+<script src="contrast.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 3: Clean and Technical · Tideline Learning Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0F766E;
+    --gold: #FBBF24;
+    --bg: #F5F6F6;
+    --surface: #FFFFFF;
+    --ink: #101918;
+    --muted: #4A5553;
+    --line: #D3D9D8;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); font: 400 16px/1.6 var(--sans);
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 32px 32px; background-position: -1px -1px;
+  }
+  a { color: var(--teal); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  .wordmark { font: 600 15px/1 var(--mono); color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .wordmark .mark { width: 14px; height: 14px; background: var(--teal); position: relative; }
+  .wordmark .mark::after { content: ''; position: absolute; right: -4px; bottom: -4px; width: 7px; height: 7px; background: var(--gold); }
+  .topbar nav { display: flex; font: 500 13px/1 var(--mono); }
+  .topbar nav a { color: var(--muted); text-decoration: none; padding: 20px 12px; border-bottom: 2px solid transparent; }
+  .topbar nav a:hover { color: var(--ink); }
+  .topbar nav a[aria-current] { color: var(--ink); border-bottom-color: var(--teal); }
+
+  .crumbs { font: 400 13px/1 var(--mono); color: var(--muted); padding: 24px 0 0; }
+  .crumbs b { color: var(--ink); font-weight: 500; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+
+  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; padding: 20px 0 48px; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+  .intro { padding: 40px; align-self: start; }
+  .kicker { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--teal); display: flex; align-items: center; gap: 8px; }
+  .kicker::before { content: ''; width: 8px; height: 8px; background: var(--gold); }
+  h1 { font: 600 clamp(30px, 3.6vw, 42px)/1.15 var(--mono); letter-spacing: -0.03em; margin: 20px 0 20px; }
+  .lede { color: var(--muted); margin: 0 0 32px; max-width: 36em; }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { font: 500 14px/1 var(--sans); padding: 12px 18px; border-radius: 4px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; border: 1px solid transparent; }
+  .btn-primary { background: var(--teal); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--ink); }
+  .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+  kbd { font: 500 11px/1 var(--mono); padding: 3px 5px; border-radius: 3px; border: 1px solid currentColor; opacity: .9; }
+  .hint { font: 400 12px/1 var(--mono); color: var(--muted); margin-left: 6px; }
+
+  .side { display: grid; gap: 24px; align-content: start; }
+
+  .card-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); font: 500 12px/1 var(--mono); color: var(--muted); }
+  .badge { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-radius: 3px; background: var(--gold); color: var(--ink); }
+  .card-body { padding: 20px; }
+  .card-body h2 { font: 600 19px/1.3 var(--mono); letter-spacing: -0.02em; margin: 0 0 8px; }
+  .card-body p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 16px; font-size: 13px; }
+  dt { font-family: var(--mono); color: var(--muted); }
+  dd { margin: 0; font-family: var(--mono); }
+  .progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 60%; background: var(--teal); }
+  .progress-label { display: flex; justify-content: space-between; font: 400 12px/1 var(--mono); color: var(--muted); margin-top: 8px; }
+
+  .quiz fieldset { border: 0; margin: 0; padding: 20px; }
+  .quiz legend { float: left; width: 100%; font: 500 16px/1.45 var(--sans); margin: 0 0 14px; padding: 0; }
+  .option { clear: both; display: grid; grid-template-columns: 20px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 8px; cursor: pointer; font-size: 15px; }
+  .option:hover { border-color: var(--muted); }
+  .option input { position: absolute; opacity: 0; pointer-events: none; }
+  .option .box { width: 18px; height: 18px; border: 1.5px solid var(--muted); border-radius: 3px; display: grid; place-items: center; }
+  .option .box svg { display: none; }
+  .option kbd { color: var(--muted); }
+  .option:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .option:has(input:checked) { border: 2px solid var(--teal); padding: 11px 13px; }
+  .option:has(input:checked) .box { background: var(--teal); border-color: var(--teal); }
+  .option:has(input:checked) .box svg { display: block; }
+  .quiz-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding: 12px 20px; font: 400 12px/1.4 var(--mono); color: var(--muted); gap: 12px; }
+  .feedback { display: none; margin: 0; color: var(--ink); }
+  .feedback b { color: var(--teal); font-weight: 600; }
+  .quiz:has(#q3-c:checked) .feedback.right { display: block; }
+  .quiz:has(input:checked):not(:has(#q3-c:checked)) .feedback.wrong { display: block; }
+
+  /* Spec */
+  .spec { padding: 32px; margin-bottom: 64px; }
+  .spec h2 { font: 600 24px/1.2 var(--mono); letter-spacing: -0.02em; margin: 14px 0 28px; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 900px) { .spec-grid { grid-template-columns: 1fr; } }
+  .spec h3 { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
+  .font-row { border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; margin-bottom: 8px; }
+  .font-row .sample { font-size: 26px; line-height: 1.2; }
+  .font-row .detail { font: 400 12px/1.4 var(--mono); color: var(--muted); margin-top: 4px; }
+  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+  .swatch { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .swatch .chip { height: 48px; border-bottom: 1px solid var(--line); }
+  .swatch .txt { padding: 8px 10px; }
+  .swatch strong { display: block; font-size: 13px; font-weight: 500; }
+  .swatch code { font: 400 12px/1 var(--mono); color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 28px; }
+  caption { text-align: left; padding-bottom: 10px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font: 500 12px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  td code, td.ratio { font-family: var(--mono); }
+  .pair { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 3px; font-weight: 600; }
+  @media (max-width: 700px) {
+    table { display: block; overflow-x: auto; }
+    .topbar .wrap { flex-direction: column; align-items: flex-start; height: auto; padding-top: 14px; gap: 4px; }
+    .topbar nav { flex-wrap: wrap; margin-left: -12px; }
+    .topbar nav a { padding: 12px; }
+    .intro { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>tideline/learning-studio</a>
+    <nav aria-label="Directions">
+      <a href="index.html">all</a>
+      <a href="1-calm-editorial.html">01_calm</a>
+      <a href="2-bold-playful.html">02_bold</a>
+      <a href="3-clean-technical.html" aria-current="page">03_technical</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumbs">directions / <b>03 clean and technical</b></div>
+
+  <section class="hero">
+    <div class="panel intro">
+      <div class="kicker">Direction 3 · Clean and technical</div>
+      <h1>Lessons that land, one clear idea at a time.</h1>
+      <p class="lede">Tideline Learning Studio builds learning tools for teachers, instructional designers, and corporate trainers. We cut the clutter so the idea gets through, and we make it easy to check what people actually understood.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#">Start a module <kbd>Enter</kbd></a>
+        <a class="btn btn-secondary" href="#">Browse the library</a>
+      </div>
+    </div>
+
+    <div class="side">
+      <article class="panel">
+        <div class="card-head"><span>module_03 / assessment-design</span><span class="badge">In review</span></div>
+        <div class="card-body">
+          <h2>Writing questions that reveal thinking</h2>
+          <p>Move past recall. Learn to write prompts that show whether someone can use an idea, not just repeat it.</p>
+          <dl>
+            <dt>duration</dt><dd>25 min</dd>
+            <dt>audience</dt><dd>Instructional designers</dd>
+            <dt>items</dt><dd>12 questions · 3 activities</dd>
+          </dl>
+          <div class="progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Module progress"><span></span></div>
+          <div class="progress-label"><span>progress</span><span>60%</span></div>
+        </div>
+      </article>
+
+      <form class="panel quiz" onsubmit="return false">
+        <div class="card-head"><span>check_01</span><span>1 of 12</span></div>
+        <fieldset>
+          <legend>A learner can recite a definition but can’t apply it. Which question would show that?</legend>
+          <label class="option"><input type="radio" name="q3" id="q3-a"><span class="box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>What is the definition of formative assessment?</span><kbd>1</kbd></label>
+          <label class="option"><input type="radio" name="q3" id="q3-b"><span class="box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>True or false: formative assessment is always graded.</span><kbd>2</kbd></label>
+          <label class="option"><input type="radio" name="q3" id="q3-c" checked><span class="box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Here’s a lesson plan. Where would you add a quick check, and why?</span><kbd>3</kbd></label>
+        </fieldset>
+        <div class="quiz-foot">
+          <p class="feedback right" role="status"><b>correct</b> · applying an idea to a new case shows understanding</p>
+          <p class="feedback wrong" role="status"><b>not quite</b> · this can be answered from memory</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel spec" aria-labelledby="spec3">
+    <div class="kicker">Specification</div>
+    <h2 id="spec3">Fonts and colors in this direction</h2>
+    <div class="spec-grid">
+      <div>
+        <h3>Fonts</h3>
+        <div class="font-row">
+          <div class="sample" style="font-family: var(--mono); font-weight: 600; letter-spacing:-0.03em">IBM Plex Mono</div>
+          <div class="detail">headings, labels, metadata · 400 / 500 / 600 · Google Fonts</div>
+        </div>
+        <div class="font-row">
+          <div class="sample" style="font-family: var(--sans)">Inter</div>
+          <div class="detail">body, buttons, answer text · 400 / 500 / 600 · Google Fonts</div>
+        </div>
+        <p style="font-size:14px;color:var(--muted)">Why IBM Plex Mono: a monospace with real character signals precision and tooling, and suits product interfaces. Inter carries all longer reading so the mono never tires the eye.</p>
+      </div>
+      <div>
+        <h3>Colors</h3>
+        <ul class="swatches">
+          <li class="swatch"><div class="chip" style="background:#0F766E"></div><div class="txt"><strong>Deep teal</strong><code>#0F766E</code></div></li>
+          <li class="swatch"><div class="chip" style="background:#FBBF24"></div><div class="txt"><strong>Warm gold</strong><code>#FBBF24</code></div></li>
+          <li class="swatch"><div class="chip" style="background:#F5F6F6"></div><div class="txt"><strong>Canvas</strong><code>#F5F6F6</code></div></li>
+          <li class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="txt"><strong>Surface</strong><code>#FFFFFF</code></div></li>
+          <li class="swatch"><div class="chip" style="background:#101918"></div><div class="txt"><strong>Ink</strong><code>#101918</code></div></li>
+          <li class="swatch"><div class="chip" style="background:#4A5553"></div><div class="txt"><strong>Muted ink</strong><code>#4A5553</code></div></li>
+          <li class="swatch"><div class="chip" style="background:#D3D9D8"></div><div class="txt"><strong>Line</strong><code>#D3D9D8</code></div></li>
+        </ul>
+      </div>
+    </div>
+    <table>
+      <caption><span class="kicker">Contrast checks (WCAG AA)</span></caption>
+      <thead><tr><th>Pair</th><th>Used for</th><th>Colors</th><th>Ratio</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr data-fg="#101918" data-bg="#FFFFFF"><td><span class="pair" style="color:#101918;background:#FFFFFF">Aa</span></td><td>Headings, body, secondary button</td><td><code>#101918 on #FFFFFF</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#4A5553" data-bg="#FFFFFF"><td><span class="pair" style="color:#4A5553;background:#FFFFFF">Aa</span></td><td>Secondary text, metadata</td><td><code>#4A5553 on #FFFFFF</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#4A5553" data-bg="#F5F6F6"><td><span class="pair" style="color:#4A5553;background:#F5F6F6">Aa</span></td><td>Breadcrumbs on canvas</td><td><code>#4A5553 on #F5F6F6</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#0F766E" data-bg="#FFFFFF"><td><span class="pair" style="color:#0F766E;background:#FFFFFF">Aa</span></td><td>Labels, links, feedback</td><td><code>#0F766E on #FFFFFF</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#FFFFFF" data-bg="#0F766E"><td><span class="pair" style="color:#FFFFFF;background:#0F766E">Aa</span></td><td>Primary button</td><td><code>#FFFFFF on #0F766E</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#101918" data-bg="#FBBF24"><td><span class="pair" style="color:#101918;background:#FBBF24">Aa</span></td><td>Status badge</td><td><code>#101918 on #FBBF24</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+        <tr data-fg="#0F766E" data-bg="#D3D9D8" data-use="ui"><td><span class="pair" style="background:#D3D9D8;padding:8px 6px;line-height:0" aria-hidden="true"><span style="display:inline-block;width:24px;height:6px;background:#0F766E"></span></span></td><td>Progress fill on track (non-text)</td><td><code>#0F766E on #D3D9D8</code></td><td class="ratio"></td><td class="verdict"></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<script src="contrast.js"></script>
+</body>
+</html>
