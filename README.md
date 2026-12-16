@@ -1,13 +1,23 @@
-# brand-kit
+# Tideline Learning Studio brand kit
 
-Brand kit for Tideline Learning Studio.
+The living style guide and design tokens for Tideline Learning Studio. Open `index.html` in a browser to see it.
 
-## Visual directions
+**Direction:** Calm and editorial. Deep teal `#0F766E` and warm gold `#FBBF24`, Fraunces headings, Inter body text.
 
-Open `directions/index.html` in a browser to compare three sample directions:
+## What's here
 
-1. Calm and editorial: Fraunces + Inter
-2. Bold and playful: Bricolage Grotesque + Inter
-3. Clean and technical: IBM Plex Mono + Inter
+- `tokens.css`: every color, type size, spacing step, radius and shadow as CSS variables
+- `components.css`: buttons, cards, quiz answer choices, callouts, form fields, navigation bar
+- `index.html`: the style guide, with live examples and a Copy code button on each
+- `assets/`: logo lockup, mark and wordmark (standard and reversed SVG)
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`
+- `scripts/check.cjs`: WCAG AA contrast, phone-width and token check
+- `CLAUDE.md`: standing rules for every Tideline project
+- `directions/`: archive of the three early visual directions
 
-All three use deep teal `#0F766E` and warm gold `#FBBF24`. Every page lists its fonts and color codes and shows its own WCAG AA contrast checks.
+## Check a page
+
+```bash
+npm install
+npm run check
+```

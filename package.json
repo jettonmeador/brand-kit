@@ -1,0 +1,12 @@
+{
+  "name": "tideline-brand-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tideline Learning Studio brand kit and living style guide",
+  "scripts": {
+    "check": "node scripts/check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

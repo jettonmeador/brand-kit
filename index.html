@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand kit · Tideline Learning Studio</title>
+<meta name="description" content="The living style guide for Tideline Learning Studio: logo, color, type, components, voice and illustration.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body class="tl-base">
+<a class="g-skip" href="#main">Skip to content</a>
+
+<header class="tl-nav tl-nav--sticky">
+  <nav class="tl-nav__inner" aria-label="Brand kit">
+    <a class="tl-nav__brand" href="#top"><img src="assets/logo-lockup.svg" alt="Tideline Learning Studio" width="210" height="64"></a>
+    <ul class="tl-nav__links">
+      <li><a class="tl-nav__link" href="#logo">Foundations</a></li>
+      <li><a class="tl-nav__link" href="#buttons">Components</a></li>
+      <li><a class="tl-nav__link" href="#voice">Voice</a></li>
+      <li><a class="tl-nav__link" href="#illustration">Illustration</a></li>
+    </ul>
+    <a class="tl-btn tl-btn--secondary tl-btn--sm tl-nav__action" href="tokens.css" download>Get tokens.css</a>
+  </nav>
+</header>
+
+<div id="top" class="g-wrap">
+  <section class="g-hero" aria-labelledby="hero-title">
+    <div>
+      <span class="tl-label">Brand kit · Version 1.0 · Calm and editorial</span>
+      <h1 id="hero-title" class="tl-h1" style="margin-top: var(--tl-space-4)">Lessons that land, <em>one clear idea</em> at a time.</h1>
+      <hr class="tl-accent-rule">
+      <p class="tl-lead">This is the living style guide for Tideline Learning Studio. Everything here is built from <code>tokens.css</code> and <code>components.css</code>, so what you see is exactly what you get when you copy the code.</p>
+      <div class="tl-btn-group">
+        <a class="tl-btn tl-btn--primary" href="#start">Start using the kit</a>
+        <a class="tl-btn tl-btn--secondary" href="#voice">Read the voice guide</a>
+      </div>
+    </div>
+    <div class="g-hero__art">
+      <svg viewBox="0 0 480 360" role="img" aria-labelledby="art1-t">
+        <title id="art1-t">An open book on a quiet shoreline, with a gold sun and a small paper boat on teal water.</title>
+        <rect width="480" height="360" fill="#E8F2F0"/>
+        <circle cx="356" cy="112" r="50" fill="#FBBF24"/>
+        <path d="M92 84l9 7 9-7M120 70l7 5 7-5" fill="none" stroke="#1F2421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M0 206c60-14 120-14 180 0s120 14 180 0 90-12 120-6v166H0z" fill="#0F766E"/>
+        <path d="M40 238c8-5 16-5 24 0M210 250c8-5 16-5 24 0M400 236c8-5 16-5 24 0M120 270c8-5 16-5 24 0" fill="none" stroke="#FAF8F3" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M318 226h54l-9 14h-36z" fill="#FAF8F3" stroke="#1F2421" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M343 186v40h-24z" fill="#FAF8F3" stroke="#1F2421" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M0 296c110-30 260-26 480 14v50H0z" fill="#FAF8F3"/>
+        <path d="M0 296c110-30 260-26 480 14" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+        <path d="M150 318l84-12v40l-84 12z" fill="#FFFFFF" stroke="#1F2421" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M234 306l84 12v40l-84-12z" fill="#FFFFFF" stroke="#1F2421" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M164 326l56-8M164 336l56-8M164 346l38-5M248 318l56 8M248 328l56 8M248 338l38 5" stroke="#4F5753" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="g-layout">
+    <nav class="g-toc" aria-label="On this page">
+      <ol>
+        <li class="g-toc__group">Start</li>
+        <li><a href="#start">Using the kit</a></li>
+        <li class="g-toc__group">Foundations</li>
+        <li><a href="#logo">Logo</a></li>
+        <li><a href="#color">Color</a></li>
+        <li><a href="#type">Typography</a></li>
+        <li><a href="#space">Space, radius, shadow</a></li>
+        <li class="g-toc__group">Components</li>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#quiz">Quiz answer choices</a></li>
+        <li><a href="#callouts">Callouts</a></li>
+        <li><a href="#forms">Form fields</a></li>
+        <li><a href="#navigation">Navigation bar</a></li>
+        <li class="g-toc__group">Guidance</li>
+        <li><a href="#voice">Voice and tone</a></li>
+        <li><a href="#illustration">Illustration style</a></li>
+        <li><a href="#archive">Archive</a></li>
+      </ol>
+    </nav>
+
+    <main id="main">
+
+      <!-- ================= START ================= -->
+      <section id="start" class="g-section" aria-labelledby="start-h">
+        <span class="tl-label">Start</span>
+        <h2 id="start-h" class="tl-h2" style="margin-top: var(--tl-space-3)">Using the kit</h2>
+        <p class="tl-lead">Link the fonts and the two stylesheets, add <code>class="tl-base"</code> to the body, then copy any component below. Never type a raw hex value in a project: use the <code>--tl-</code> variables.</p>
+        <div class="g-example" data-name="page setup">
+          <div class="g-example__preview g-example__preview--paper">
+            <ol class="g-stack" style="margin:0;padding-left:var(--tl-space-5)">
+              <li>Copy <code>tokens.css</code> and <code>components.css</code> into your project, along with the <code>assets</code> folder and the favicon files.</li>
+              <li>Paste the head snippet below into every page.</li>
+              <li>Build from the components on this page. When you need something new, build it from tokens and add it here.</li>
+            </ol>
+          </div>
+          <script type="text/plain">
+            <!-- Tideline Learning Studio: page setup -->
+            <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+            <link rel="icon" href="/favicon.ico" sizes="32x32">
+            <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="/tokens.css">
+            <link rel="stylesheet" href="/components.css">
+
+            <!-- then -->
+            <body class="tl-base">
+          </script>
+        </div>
+      </section>
+
+      <div class="g-part" id="foundations"><h2 class="g-part__title">Foundations</h2></div>
+
+      <!-- ================= LOGO ================= -->
+      <section id="logo" class="g-section" aria-labelledby="logo-h">
+        <h2 id="logo-h" class="tl-h2">Logo</h2>
+        <p class="tl-lead">The mark is a teal circle holding a gold tideline and a pale ripple: the moment an idea reaches the shore. The wordmark sets “Tideline” in Fraunces over “Learning Studio” in spaced Inter capitals. All logo files are outlined SVG, so they look the same without the fonts installed.</p>
+
+        <div class="g-example" data-name="logo">
+          <div class="g-example__preview g-example__preview--paper">
+            <div class="g-logo-grid">
+              <div class="g-logo-tile"><div class="g-logo-tile__art"><img src="assets/logo-lockup.svg" alt="Tideline Learning Studio" width="210" height="64"></div><div class="g-logo-tile__cap"><strong>Lockup</strong><a href="assets/logo-lockup.svg" download>logo-lockup.svg</a></div></div>
+              <div class="g-logo-tile"><div class="g-logo-tile__art"><img src="assets/logo-mark.svg" alt="Tideline Learning Studio" width="64" height="64"></div><div class="g-logo-tile__cap"><strong>Mark</strong><a href="assets/logo-mark.svg" download>logo-mark.svg</a></div></div>
+              <div class="g-logo-tile"><div class="g-logo-tile__art"><img src="assets/wordmark.svg" alt="Tideline Learning Studio" width="128" height="64"></div><div class="g-logo-tile__cap"><strong>Wordmark</strong><a href="assets/wordmark.svg" download>wordmark.svg</a></div></div>
+              <div class="g-logo-tile"><div class="g-logo-tile__art" style="background: var(--tl-color-teal)"><img src="assets/logo-lockup-reversed.svg" alt="Tideline Learning Studio" width="210" height="64"></div><div class="g-logo-tile__cap"><strong>Reversed lockup</strong><a href="assets/logo-lockup-reversed.svg" download>logo-lockup-reversed.svg</a></div></div>
+              <div class="g-logo-tile"><div class="g-logo-tile__art" style="background: var(--tl-color-ink)"><img src="assets/logo-mark-reversed.svg" alt="Tideline Learning Studio" width="64" height="64"></div><div class="g-logo-tile__cap"><strong>Reversed mark</strong><a href="assets/logo-mark-reversed.svg" download>logo-mark-reversed.svg</a></div></div>
+              <div class="g-logo-tile"><div class="g-logo-tile__art"><img src="favicon.svg" alt="Favicon at 32 pixels" width="32" height="32"> <img src="favicon.svg" alt="Favicon at 16 pixels" width="16" height="16"></div><div class="g-logo-tile__cap"><strong>Favicon</strong><a href="favicon.svg" download>favicon.svg</a></div></div>
+            </div>
+          </div>
+          <script type="text/plain">
+            <!-- Lockup on paper or white -->
+            <img src="/assets/logo-lockup.svg" alt="Tideline Learning Studio" width="210" height="64">
+
+            <!-- Lockup on teal or ink backgrounds -->
+            <img src="/assets/logo-lockup-reversed.svg" alt="Tideline Learning Studio" width="210" height="64">
+
+            <!-- Mark alone: app icons, avatars, small spaces -->
+            <img src="/assets/logo-mark.svg" alt="Tideline Learning Studio" width="40" height="40">
+          </script>
+        </div>
+
+        <div class="g-rules">
+          <div><h3>Clear space</h3><p class="tl-small">Leave empty space around the logo equal to at least a quarter of the mark’s height on every side.</p></div>
+          <div><h3>Minimum size</h3><p class="tl-small">Lockup: 140px wide on screen, 35mm in print. Mark: 24px. Below 24px, use the favicon file, which has thicker lines.</p></div>
+          <div><h3>Don’t</h3><ul class="tl-small"><li>Recolor, stretch, rotate, or outline the logo.</li><li>Place the standard version on teal or photos. Use the reversed one.</li><li>Add effects such as shadows, glows or gradients.</li><li>Retype the wordmark in a live font.</li></ul></div>
+        </div>
+      </section>
+
+      <!-- ================= COLOR ================= -->
+      <section id="color" class="g-section" aria-labelledby="color-h">
+        <h2 id="color-h" class="tl-h2">Color</h2>
+        <p class="tl-lead">Two brand colors, a warm set of neutrals, two pale tints for backgrounds, and one error red. The ratings below are worked out live from <code>tokens.css</code>, using the WCAG 2.2 formula. Text needs 4.5:1 (AA). Large text (24px, or 19px bold) and the edges of controls need 3:1.</p>
+
+        <div class="g-example" data-name="color tokens" data-lang="CSS">
+          <div class="g-example__preview g-example__preview--paper">
+            <h3 style="margin-top:0">Brand</h3>
+            <ul class="g-swatches">
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-teal)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Deep teal</div><code class="g-swatch__code">--tl-color-teal · <span data-hex="--tl-color-teal">#0F766E</span></code>
+                <p class="g-swatch__role">Primary buttons, links, labels, selected states.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="#FFFFFF on --tl-color-teal">White text on teal <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-teal on --tl-color-paper">Teal text on paper <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-teal on --tl-color-surface">Teal text on white <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-gold)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Warm gold</div><code class="g-swatch__code">--tl-color-gold · <span data-hex="--tl-color-gold">#FBBF24</span></code>
+                <p class="g-swatch__role">Accent rules, highlights, the tideline. Only ever with ink text on it.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink on --tl-color-gold">Ink text on gold <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-gold on --tl-color-paper">Gold on paper <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-gold on --tl-color-teal">Gold shape on teal <span class="g-rating"></span></li>
+                </ul></div></li>
+            </ul>
+
+            <h3>Neutrals</h3>
+            <ul class="g-swatches">
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-paper)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Paper</div><code class="g-swatch__code">--tl-color-paper · <span data-hex="--tl-color-paper">#FAF8F3</span></code>
+                <p class="g-swatch__role">Page background.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink on --tl-color-paper">Ink on paper <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-ink-muted on --tl-color-paper">Muted on paper <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-surface)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Surface</div><code class="g-swatch__code">--tl-color-surface · <span data-hex="--tl-color-surface">#FFFFFF</span></code>
+                <p class="g-swatch__role">Cards, inputs, panels.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink on --tl-color-surface">Ink on white <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-ink-muted on --tl-color-surface">Muted on white <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-ink)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Ink</div><code class="g-swatch__code">--tl-color-ink · <span data-hex="--tl-color-ink">#1F2421</span></code>
+                <p class="g-swatch__role">Headings, body text, focus rings, button hover.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="#FFFFFF on --tl-color-ink">White on ink <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-gold on --tl-color-ink">Gold on ink <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-ink-muted)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Muted ink</div><code class="g-swatch__code">--tl-color-ink-muted · <span data-hex="--tl-color-ink-muted">#4F5753</span></code>
+                <p class="g-swatch__role">Secondary text, hints, metadata.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink-muted on --tl-color-paper">On paper <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-ink-muted on --tl-color-rule">On rule (disabled) <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-rule)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Rule</div><code class="g-swatch__code">--tl-color-rule · <span data-hex="--tl-color-rule">#DDD7CB</span></code>
+                <p class="g-swatch__role">Hairlines and dividers. Never text, never the only edge of a control.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-rule on --tl-color-paper">Rule on paper <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-line-strong)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Line strong</div><code class="g-swatch__code">--tl-color-line-strong · <span data-hex="--tl-color-line-strong">#767D79</span></code>
+                <p class="g-swatch__role">Borders of inputs and other controls. Not for text.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-line-strong on --tl-color-surface">Border on white <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-line-strong on --tl-color-paper">Border on paper <span class="g-rating"></span></li>
+                </ul></div></li>
+            </ul>
+
+            <h3>Tints and feedback</h3>
+            <ul class="g-swatches">
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-teal-tint)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Teal tint</div><code class="g-swatch__code">--tl-color-teal-tint · <span data-hex="--tl-color-teal-tint">#E8F2F0</span></code>
+                <p class="g-swatch__role">Note callouts, selected answers, tags.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink on --tl-color-teal-tint">Ink on tint <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-teal on --tl-color-teal-tint">Teal on tint <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-gold-tint)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Gold tint</div><code class="g-swatch__code">--tl-color-gold-tint · <span data-hex="--tl-color-gold-tint">#FDF4DA</span></code>
+                <p class="g-swatch__role">Tip callouts and soft highlights.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink on --tl-color-gold-tint">Ink on tint <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-ink-muted on --tl-color-gold-tint">Muted on tint <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-error)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Error</div><code class="g-swatch__code">--tl-color-error · <span data-hex="--tl-color-error">#B3261E</span></code>
+                <p class="g-swatch__role">Error messages, wrong answers, caution. Always paired with a word.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-error on --tl-color-surface">Error on white <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-error on --tl-color-error-tint">Error on its tint <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-error-tint)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Error tint</div><code class="g-swatch__code">--tl-color-error-tint · <span data-hex="--tl-color-error-tint">#FCEFED</span></code>
+                <p class="g-swatch__role">Background for caution callouts and wrong answers.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink on --tl-color-error-tint">Ink on tint <span class="g-rating"></span></li>
+                </ul></div></li>
+            </ul>
+          </div>
+          <script type="text/plain">
+            /* Use the role tokens in components, and the named colors only when a role doesn't fit. */
+            color: var(--tl-text);              /* ink */
+            color: var(--tl-text-muted);        /* muted ink */
+            background: var(--tl-bg);           /* paper */
+            background: var(--tl-bg-raised);    /* white surface */
+            background: var(--tl-action);       /* teal: primary button */
+            color: var(--tl-text-on-brand);     /* white, on teal or ink */
+            color: var(--tl-text-on-gold);      /* ink, on gold */
+            border-color: var(--tl-border);     /* hairline */
+            border-color: var(--tl-border-control); /* control edges */
+            background: var(--tl-accent);       /* gold accent */
+
+            /* Named colors */
+            --tl-color-teal: #0F766E;
+            --tl-color-gold: #FBBF24;
+            --tl-color-paper: #FAF8F3;
+            --tl-color-surface: #FFFFFF;
+            --tl-color-ink: #1F2421;
+            --tl-color-ink-muted: #4F5753;
+            --tl-color-rule: #DDD7CB;
+            --tl-color-line-strong: #767D79;
+            --tl-color-teal-tint: #E8F2F0;
+            --tl-color-gold-tint: #FDF4DA;
+            --tl-color-error: #B3261E;
+            --tl-color-error-tint: #FCEFED;
+          </script>
+        </div>
+
+        <h3>Pairings that fail: never use</h3>
+        <div class="g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th scope="col">Pairing</th><th scope="col">Ratio</th><th scope="col">Instead</th></tr></thead>
+            <tbody>
+              <tr><td>White text on gold</td><td data-contrast="#FFFFFF on --tl-color-gold"></td><td>Ink text on gold.</td></tr>
+              <tr><td>Gold text on paper or white</td><td data-contrast="--tl-color-gold on --tl-color-surface"></td><td>Teal or ink text. Gold may underline or sit behind text.</td></tr>
+              <tr><td>Gold text on teal</td><td data-contrast="--tl-color-gold on --tl-color-teal"></td><td>White text on teal. Gold only for shapes over 3px, like the logo wave.</td></tr>
+              <tr><td>Line strong as text</td><td data-contrast="--tl-color-line-strong on --tl-color-surface"></td><td>Muted ink for secondary text.</td></tr>
+              <tr><td>Teal text on ink</td><td data-contrast="--tl-color-teal on --tl-color-ink"></td><td>White or gold text on ink.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= TYPE ================= -->
+      <section id="type" class="g-section" aria-labelledby="type-h">
+        <h2 id="type-h" class="tl-h2">Typography</h2>
+        <p class="tl-lead">Fraunces, a soft bookish serif, carries headings and quiz questions. Inter carries everything people read at length or click. The scale steps by 1.25 from a 17px body size.</p>
+
+        <div class="g-example" data-name="type scale">
+          <div class="g-example__preview">
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-3xl</b>56px · Fraunces 400<br>.tl-h1</div><div class="g-type-sample tl-h1" style="margin:0">Lessons that <em>land</em></div></div>
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-2xl</b>40px · Fraunces 400<br>.tl-h2</div><div class="g-type-sample tl-h2" style="margin:0">Writing questions that reveal thinking</div></div>
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-xl</b>32px · Fraunces 400<br>.tl-h3</div><div class="g-type-sample tl-h3" style="margin:0">Module 3: Assessment design</div></div>
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-lg</b>24px · Fraunces 600<br>.tl-h4</div><div class="g-type-sample tl-h4" style="margin:0">Why recall isn’t enough</div></div>
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-md</b>20px · Inter 400<br>.tl-lead</div><div class="g-type-sample tl-lead" style="margin:0">A short introduction that sets up the lesson in one or two sentences.</div></div>
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-base</b>17px · Inter 400<br>body</div><div class="g-type-sample tl-body">Body copy is set at 17px with a 1.65 line height and a line length of about 34em, so long lessons stay easy to read.</div></div>
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-sm</b>14px · Inter 400–600<br>.tl-small</div><div class="g-type-sample tl-small">Captions, hints, metadata such as “25 min · Instructional designers”.</div></div>
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-xs</b>12px · Inter 600 caps<br>.tl-label</div><div class="g-type-sample"><span class="tl-label">Module 3 · Assessment design</span></div></div>
+          </div>
+          <script type="text/plain">
+            <span class="tl-label">Module 3 · Assessment design</span>
+            <h1 class="tl-h1">Lessons that <em>land</em></h1>
+            <hr class="tl-accent-rule">
+            <p class="tl-lead">A short introduction that sets up the lesson.</p>
+            <h2 class="tl-h2">Writing questions that reveal thinking</h2>
+            <h3 class="tl-h3">Module 3: Assessment design</h3>
+            <h4 class="tl-h4">Why recall isn’t enough</h4>
+            <p class="tl-body">Body copy at 17px.</p>
+            <p class="tl-small">25 min · Instructional designers</p>
+          </script>
+        </div>
+        <div class="g-rules">
+          <div><h3>Do</h3><ul class="tl-small"><li>Use sentence case for every heading and button.</li><li>Use the teal italic <code>&lt;em&gt;</code> once per page at most, for the key phrase.</li><li>Keep body lines between 45 and 75 characters.</li></ul></div>
+          <div><h3>Don’t</h3><ul class="tl-small"><li>Set body text in Fraunces or headings in Inter bold.</li><li>Use type smaller than 14px for anything people must read, except legal fine print.</li><li>Write in all capitals, except short labels.</li></ul></div>
+        </div>
+      </section>
+
+      <!-- ================= SPACE ================= -->
+      <section id="space" class="g-section" aria-labelledby="space-h">
+        <h2 id="space-h" class="tl-h2">Space, radius and shadow</h2>
+        <p class="tl-lead">Spacing follows a 4px base. Corners are almost square. The calm direction is flat: borders separate things, and shadows are only for layers that float above the page.</p>
+
+        <div class="g-example" data-name="spacing radius shadow" data-lang="CSS">
+          <div class="g-example__preview">
+            <h3 style="margin-top:0">Spacing</h3>
+            <div class="g-space-row"><span><b>--tl-space-1</b> 4px</span><span class="g-space-bar" style="width:var(--tl-space-1)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-2</b> 8px</span><span class="g-space-bar" style="width:var(--tl-space-2)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-3</b> 12px</span><span class="g-space-bar" style="width:var(--tl-space-3)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-4</b> 16px</span><span class="g-space-bar" style="width:var(--tl-space-4)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-5</b> 24px</span><span class="g-space-bar" style="width:var(--tl-space-5)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-6</b> 32px</span><span class="g-space-bar" style="width:var(--tl-space-6)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-7</b> 48px</span><span class="g-space-bar" style="width:var(--tl-space-7)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-8</b> 64px</span><span class="g-space-bar" style="width:var(--tl-space-8)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-9</b> 96px</span><span class="g-space-bar" style="width:var(--tl-space-9)"></span></div>
+            <div class="g-space-row"><span><b>--tl-space-10</b> 128px</span><span class="g-space-bar" style="width:var(--tl-space-10)"></span></div>
+
+            <h3>Radius</h3>
+            <div class="g-shape-grid">
+              <div><div class="g-shape" style="border-radius:var(--tl-radius-none)"></div><div class="g-shape-cap"><b>--tl-radius-none</b>0 · rules, tables</div></div>
+              <div><div class="g-shape" style="border-radius:var(--tl-radius-sm)"></div><div class="g-shape-cap"><b>--tl-radius-sm</b>2px · buttons, inputs, cards</div></div>
+              <div><div class="g-shape" style="border-radius:var(--tl-radius-md)"></div><div class="g-shape-cap"><b>--tl-radius-md</b>4px · tags, chips</div></div>
+              <div><div class="g-shape" style="border-radius:var(--tl-radius-lg)"></div><div class="g-shape-cap"><b>--tl-radius-lg</b>8px · images</div></div>
+              <div><div class="g-shape" style="border-radius:var(--tl-radius-round);width:5.5rem"></div><div class="g-shape-cap"><b>--tl-radius-round</b>avatars, the mark</div></div>
+            </div>
+
+            <h3>Shadow</h3>
+            <div class="g-shape-grid">
+              <div><div class="g-shape g-shape--shadow" style="box-shadow:var(--tl-shadow-none)"></div><div class="g-shape-cap"><b>--tl-shadow-none</b>default for everything</div></div>
+              <div><div class="g-shape g-shape--shadow" style="box-shadow:var(--tl-shadow-sm)"></div><div class="g-shape-cap"><b>--tl-shadow-sm</b>sticky header, once scrolled</div></div>
+              <div><div class="g-shape g-shape--shadow" style="box-shadow:var(--tl-shadow-md)"></div><div class="g-shape-cap"><b>--tl-shadow-md</b>menus, popovers, toasts</div></div>
+              <div><div class="g-shape g-shape--shadow" style="box-shadow:var(--tl-shadow-lg)"></div><div class="g-shape-cap"><b>--tl-shadow-lg</b>dialogs only</div></div>
+            </div>
+          </div>
+          <script type="text/plain">
+            .lesson-panel {
+              padding: var(--tl-space-6);
+              margin-bottom: var(--tl-space-7);
+              border: var(--tl-border-hairline) solid var(--tl-border);
+              border-radius: var(--tl-radius-sm);
+              box-shadow: var(--tl-shadow-none); /* cards stay flat */
+            }
+            .lesson-menu {
+              box-shadow: var(--tl-shadow-md);   /* it floats, so it gets a shadow */
+            }
+          </script>
+        </div>
+      </section>
+
+      <div class="g-part" id="components"><h2 class="g-part__title">Components</h2></div>
+
+      <!-- ================= BUTTONS ================= -->
+      <section id="buttons" class="g-section" aria-labelledby="buttons-h">
+        <h2 id="buttons-h" class="tl-h2">Buttons</h2>
+        <p class="tl-lead">Use one primary button per view for the main next step. Labels start with a verb and say what happens: “Start the module”, not “Submit”. All buttons are at least 48px tall (36px for the small size) so they’re easy to tap.</p>
+        <div class="g-example" data-name="buttons">
+          <div class="g-example__preview g-example__preview--paper">
+            <div class="tl-btn-group">
+              <a class="tl-btn tl-btn--primary" href="#buttons">Start the module</a>
+              <a class="tl-btn tl-btn--secondary" href="#buttons">Browse the library</a>
+              <a class="tl-btn tl-btn--quiet" href="#buttons">Skip for now</a>
+            </div>
+            <div class="tl-btn-group" style="margin-top: var(--tl-space-5)">
+              <button class="tl-btn tl-btn--primary" type="button">
+                Continue
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="tl-btn tl-btn--primary tl-btn--sm" type="button">Save draft</button>
+              <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button">Preview</button>
+              <button class="tl-btn tl-btn--primary" type="button" disabled>Check answer</button>
+            </div>
+          </div>
+        </div>
+        <div class="g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th scope="col">Class</th><th scope="col">Use for</th><th scope="col">Contrast</th></tr></thead>
+            <tbody>
+              <tr><td><code>.tl-btn--primary</code></td><td>The one main action. Hover turns ink.</td><td data-contrast="#FFFFFF on --tl-color-teal"></td></tr>
+              <tr><td><code>.tl-btn--secondary</code></td><td>Other actions next to a primary.</td><td data-contrast="--tl-color-teal on --tl-color-paper"></td></tr>
+              <tr><td><code>.tl-btn--quiet</code></td><td>Low-stakes choices: skip, cancel, back.</td><td data-contrast="--tl-color-teal on --tl-color-paper"></td></tr>
+              <tr><td><code>disabled</code></td><td>Not available yet. Explain why nearby.</td><td data-contrast="--tl-color-ink-muted on --tl-color-rule"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= CARDS ================= -->
+      <section id="cards" class="g-section" aria-labelledby="cards-h">
+        <h2 id="cards-h" class="tl-h2">Cards</h2>
+        <p class="tl-lead">Cards are white panels with a hairline border and no shadow. The gold top rule marks a featured or current item. Add <code>.tl-card--link</code> to make the whole card clickable through its main link.</p>
+        <div class="g-example" data-name="cards">
+          <div class="g-example__preview g-example__preview--paper">
+            <div class="g-cards">
+              <article class="tl-card tl-card--accent tl-card--link">
+                <span class="tl-label">Module 3 · Assessment design</span>
+                <h3 class="tl-card__title">Writing questions that reveal thinking</h3>
+                <p class="tl-card__body">Move past recall. Learn to write prompts that show whether someone can use an idea, not just repeat it.</p>
+                <div class="tl-card__meta"><span>25 min · Instructional designers</span><a class="tl-card__link" href="#cards">Open module</a></div>
+              </article>
+              <article class="tl-card">
+                <span class="tl-label">Your progress</span>
+                <h3 class="tl-card__title">Designing for adult learners</h3>
+                <p class="tl-card__body">You’ve finished 3 of 5 lessons. Next up: building practice that feels like real work.</p>
+                <div class="tl-progress" role="progressbar" aria-label="Course progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span class="tl-progress__bar" style="width:60%"></span></div>
+                <div class="tl-card__meta"><span>60% complete</span><a class="tl-card__link" href="#cards">Resume</a></div>
+              </article>
+              <article class="tl-card">
+                <span class="tl-tag">New</span>
+                <h3 class="tl-card__title">Quick checks for any lesson</h3>
+                <p class="tl-card__body">Twelve two-minute activities you can drop into a class or a training session tomorrow.</p>
+                <div class="tl-card__meta"><span>Toolkit · Teachers and trainers</span><a class="tl-card__link" href="#cards">Get the toolkit</a></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section id="quiz" class="g-section" aria-labelledby="quiz-h">
+        <h2 id="quiz-h" class="tl-h2">Quiz answer choices</h2>
+        <p class="tl-lead">Answer choices are real radio buttons, so they work with a keyboard and screen readers. A teal bar shows the selected choice. After checking, each state has a word as well as a color: “Correct” or “Not quite”.</p>
+        <div class="g-example" data-name="quiz answer choices">
+          <div class="g-example__preview">
+            <div class="g-quiz-pair">
+              <div>
+                <p class="g-caption" data-demo-only>Choosing</p>
+                <form class="tl-quiz" action="#">
+                  <fieldset class="tl-quiz__fieldset">
+                    <legend class="tl-quiz__question">A learner can recite a definition but can’t apply it. Which question would show that?</legend>
+                    <label class="tl-option"><input class="tl-option__input" type="radio" name="q1"><span class="tl-option__letter">a</span><span class="tl-option__text">What is the definition of formative assessment?</span></label>
+                    <label class="tl-option"><input class="tl-option__input" type="radio" name="q1"><span class="tl-option__letter">b</span><span class="tl-option__text">True or false: formative assessment is always graded.</span></label>
+                    <label class="tl-option"><input class="tl-option__input" type="radio" name="q1" checked><span class="tl-option__letter">c</span><span class="tl-option__text">Here’s a lesson plan. Where would you add a quick check, and why?</span></label>
+                  </fieldset>
+                  <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="button">Check answer</button></div>
+                </form>
+              </div>
+              <div>
+                <p class="g-caption" data-demo-only>After checking</p>
+                <form class="tl-quiz" action="#" data-answered>
+                  <fieldset class="tl-quiz__fieldset">
+                    <legend class="tl-quiz__question">Which question asks the learner to apply an idea?</legend>
+                    <label class="tl-option is-incorrect"><input class="tl-option__input" type="radio" name="q2" checked disabled><span class="tl-option__letter">a</span><span class="tl-option__text">List three types of assessment.</span><span class="tl-option__status">Not quite</span></label>
+                    <label class="tl-option is-correct"><input class="tl-option__input" type="radio" name="q2" disabled><span class="tl-option__letter">b</span><span class="tl-option__text">Plan a two-minute check for tomorrow’s class.</span><span class="tl-option__status">Correct</span></label>
+                    <label class="tl-option"><input class="tl-option__input" type="radio" name="q2" disabled><span class="tl-option__letter">c</span><span class="tl-option__text">Define “summative” in your own words.</span></label>
+                  </fieldset>
+                  <p class="tl-quiz__feedback" role="status"><strong>Not quite.</strong> Listing types checks memory. Planning a real check asks you to use the idea, which is what we’re after.</p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CALLOUTS ================= -->
+      <section id="callouts" class="g-section" aria-labelledby="callouts-h">
+        <h2 id="callouts-h" class="tl-h2">Callouts</h2>
+        <p class="tl-lead">Callouts pull one point out of the flow of a lesson. Every callout starts with a title word, so the meaning never depends on color. Use no more than one per screen.</p>
+        <div class="g-example" data-name="callouts">
+          <div class="g-example__preview">
+            <div class="g-stack">
+              <aside class="tl-callout tl-callout--note" aria-label="Note">
+                <span class="tl-callout__title">Note</span>
+                <p>This module builds on Module 2. If you haven’t done it, the first lesson recaps what you need.</p>
+              </aside>
+              <aside class="tl-callout tl-callout--tip" aria-label="Tip">
+                <span class="tl-callout__title">Tip</span>
+                <p>Ask learners to explain their answer in one sentence. It takes thirty seconds and tells you far more than the answer alone.</p>
+              </aside>
+              <aside class="tl-callout tl-callout--caution" aria-label="Caution">
+                <span class="tl-callout__title">Caution</span>
+                <p>Scores from this practice quiz aren’t saved. Finish the module quiz to record your progress.</p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FORMS ================= -->
+      <section id="forms" class="g-section" aria-labelledby="forms-h">
+        <h2 id="forms-h" class="tl-h2">Form fields</h2>
+        <p class="tl-lead">Labels sit above fields and are always visible: never use placeholder text as the label. Hints go between the label and the field. Errors say what went wrong and how to fix it, start with “Error:” for screen readers, and use a thicker red border.</p>
+        <div class="g-example" data-name="form fields">
+          <div class="g-example__preview g-example__preview--paper">
+            <form action="#"><div class="g-form-grid">
+              <div>
+                <div class="tl-field">
+                  <label class="tl-label-text" for="f-name">Course title</label>
+                  <p class="tl-hint" id="f-name-hint">Learners see this first. Keep it under 60 characters.</p>
+                  <input class="tl-input" id="f-name" type="text" aria-describedby="f-name-hint" value="Writing questions that reveal thinking">
+                </div>
+                <div class="tl-field">
+                  <label class="tl-label-text" for="f-audience">Audience</label>
+                  <select class="tl-input" id="f-audience">
+                    <option>Teachers</option>
+                    <option selected>Instructional designers</option>
+                    <option>Corporate trainers</option>
+                  </select>
+                </div>
+                <div class="tl-field tl-field--error">
+                  <label class="tl-label-text" for="f-time">Estimated time in minutes</label>
+                  <input class="tl-input" id="f-time" type="text" inputmode="numeric" value="twenty" aria-invalid="true" aria-describedby="f-time-error">
+                  <p class="tl-error-message" id="f-time-error">Enter the time as a number, like 25.</p>
+                </div>
+              </div>
+              <div>
+                <div class="tl-field">
+                  <label class="tl-label-text" for="f-goal">Learning goal <span class="tl-optional">(optional)</span></label>
+                  <textarea class="tl-input" id="f-goal" placeholder="By the end, learners will be able to…"></textarea>
+                </div>
+                <fieldset class="tl-fieldset">
+                  <legend>Include in this module</legend>
+                  <label class="tl-choice"><input type="checkbox" checked> Practice quiz</label>
+                  <label class="tl-choice"><input type="checkbox"> Downloadable worksheet</label>
+                </fieldset>
+                <fieldset class="tl-fieldset">
+                  <legend>Visibility</legend>
+                  <label class="tl-choice"><input type="radio" name="vis" checked> Only my team</label>
+                  <label class="tl-choice"><input type="radio" name="vis"> Everyone in the studio</label>
+                </fieldset>
+                <button class="tl-btn tl-btn--primary" type="button">Save module</button>
+              </div>
+            </div></form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NAV ================= -->
+      <section id="navigation" class="g-section" aria-labelledby="nav-h">
+        <h2 id="nav-h" class="tl-h2">Navigation bar</h2>
+        <p class="tl-lead">The lockup on the left, up to five links, and one action. The current page gets <code>aria-current="page"</code> and a gold underline. On phones the links move to a row of their own that scrolls sideways, with no hidden menu to open. The bar at the top of this page uses this same component.</p>
+        <div class="g-example" data-name="navigation bar">
+          <div class="g-example__preview" style="padding:0">
+            <header class="tl-nav">
+              <nav class="tl-nav__inner" aria-label="Example site">
+                <a class="tl-nav__brand" href="#navigation"><img src="assets/logo-lockup.svg" alt="Tideline Learning Studio home" width="210" height="64"></a>
+                <ul class="tl-nav__links">
+                  <li><a class="tl-nav__link" href="#navigation" aria-current="page">Courses</a></li>
+                  <li><a class="tl-nav__link" href="#navigation">Toolkits</a></li>
+                  <li><a class="tl-nav__link" href="#navigation">For teams</a></li>
+                  <li><a class="tl-nav__link" href="#navigation">About</a></li>
+                </ul>
+                <a class="tl-btn tl-btn--primary tl-btn--sm tl-nav__action" href="#navigation">Sign in</a>
+              </nav>
+            </header>
+          </div>
+        </div>
+      </section>
+
+      <div class="g-part" id="guidance"><h2 class="g-part__title">Guidance</h2></div>
+
+      <!-- ================= VOICE ================= -->
+      <section id="voice" class="g-section" aria-labelledby="voice-h">
+        <h2 id="voice-h" class="tl-h2">Voice and tone</h2>
+        <p class="tl-lead">We sound like a calm, experienced colleague who sits beside you, not a cheerleader and not a textbook. Our voice stays the same everywhere. Our tone shifts with the moment: lighter when things go well, steadier and plainer when someone is stuck.</p>
+
+        <div class="g-principles">
+          <div class="g-principle"><h4>Clear before clever</h4><p>Plain words, short sentences, one idea at a time. If a pun might confuse, cut it.</p></div>
+          <div class="g-principle"><h4>Warm, not chummy</h4><p>Kind and human, without exclamation marks, slang or forced fun.</p></div>
+          <div class="g-principle"><h4>Respect what people know</h4><p>Our learners are professionals. Explain the why, skip the lecture, never talk down.</p></div>
+          <div class="g-principle"><h4>Praise the thinking</h4><p>Notice effort and reasoning, not talent. Mistakes are part of learning, so we treat them that way.</p></div>
+        </div>
+
+        <h3>Do and don’t: learner-facing copy</h3>
+        <div class="g-table-wrap">
+          <table class="g-table g-dodont">
+            <thead><tr><th scope="col">Moment</th><th scope="col">Do</th><th scope="col">Don’t</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Welcome</th><td><span class="g-verdict g-verdict--do">Do</span>Welcome back, Sam. You’re two lessons from the end of this module.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">Hey superstar!!! Ready to crush it today?</span></td></tr>
+              <tr><th scope="row">Instructions</th><td><span class="g-verdict g-verdict--do">Do</span>Read the lesson plan, then choose where you’d add a quick check.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">Utilizing the provided pedagogical artifact, identify the optimal formative intervention point.</span></td></tr>
+              <tr><th scope="row">Correct answer</th><td><span class="g-verdict g-verdict--do">Do</span>Correct. Planning a real check means using the idea, not just naming it.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">Amazing! You’re a genius!</span></td></tr>
+              <tr><th scope="row">Wrong answer</th><td><span class="g-verdict g-verdict--do">Do</span>Not quite. This one checks memory. Try the option that asks you to use the idea.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">Wrong! Incorrect answer. Try again.</span></td></tr>
+              <tr><th scope="row">Form error</th><td><span class="g-verdict g-verdict--do">Do</span>Enter the time as a number, like 25.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">Invalid input.</span></td></tr>
+              <tr><th scope="row">System error</th><td><span class="g-verdict g-verdict--do">Do</span>We couldn’t save your answers. Check your connection and try again. Nothing you wrote has been lost.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">Oops! Something went wrong :(</span></td></tr>
+              <tr><th scope="row">Empty state</th><td><span class="g-verdict g-verdict--do">Do</span>You haven’t saved any toolkits yet. Save one from the library and it will show up here.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">Nothing to see here!</span></td></tr>
+              <tr><th scope="row">Progress</th><td><span class="g-verdict g-verdict--do">Do</span>You worked through all five scenarios. That practice is what makes it stick.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">You’re a natural! Level up unlocked!</span></td></tr>
+              <tr><th scope="row">Button label</th><td><span class="g-verdict g-verdict--do">Do</span>Start the module · Check answer · Save draft</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">Submit · Click here · Let’s gooo</span></td></tr>
+              <tr><th scope="row">Reminder</th><td><span class="g-verdict g-verdict--do">Do</span>Your team’s training closes on Friday, 14 March. It takes about 20 minutes.</td><td><span class="g-verdict g-verdict--dont">Don’t</span><span class="g-dont-text">URGENT: Complete your mandatory training NOW to avoid being flagged.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Tone by audience</h3>
+        <div class="g-table-wrap">
+          <table class="g-table">
+            <thead><tr><th scope="col">Audience</th><th scope="col">They want</th><th scope="col">Lean toward</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Teachers</th><td>Something they can use in class tomorrow, without extra prep.</td><td>Practical, time-aware, classroom examples.</td><td>“Use this as a two-minute exit ticket.”</td></tr>
+              <tr><th scope="row">Instructional designers</th><td>Sound reasoning and the evidence behind it.</td><td>Precise terms, explained once, then used consistently.</td><td>“This checks transfer, not recall.”</td></tr>
+              <tr><th scope="row">Corporate trainers</th><td>Results they can show, and respect for learners’ time.</td><td>Outcomes, workplace scenarios, short and direct.</td><td>“After this, your team can handle the first call alone.”</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="g-words">
+          <div><h3>Mechanics</h3><ul class="tl-small"><li>Sentence case everywhere, including buttons.</li><li>Talk to the reader as “you”. Use “we” for the studio.</li><li>Use contractions: you’re, we’ll, isn’t.</li><li>One exclamation mark per page at most. Usually none.</li><li>Write numbers as digits: 5 lessons, 25 min.</li><li>Write dates in full: Friday, 14 March.</li></ul></div>
+          <div><h3>Words we use</h3><ul class="tl-small"><li>learner, teacher, trainer, team</li><li>lesson, module, practice, check</li><li>try, use, plan, explain</li><li>not quite, almost, next step</li></ul></div>
+          <div><h3>Words we avoid</h3><ul class="tl-small"><li>user, resource (for people)</li><li>utilize, leverage, synergy, upskill</li><li>easy, simply, just, obviously</li><li>fail, wrong, invalid, crush it, ninja, rockstar</li></ul></div>
+        </div>
+      </section>
+
+      <!-- ================= ILLUSTRATION ================= -->
+      <section id="illustration" class="g-section" aria-labelledby="illo-h">
+        <h2 id="illo-h" class="tl-h2">Illustration style</h2>
+        <p class="tl-lead">Our pictures look like they belong in a beautifully made textbook: flat, quiet and warm. Simple shapes, a small palette, lots of empty space, and one clear subject. A gentle wave or shoreline appears somewhere in most scenes as a nod to the name.</p>
+
+        <div class="g-illo">
+          <figure>
+            <svg viewBox="0 0 400 300" role="img" aria-labelledby="art2-t">
+              <title id="art2-t">Spot illustration: a stack of books with a pencil on a pale gold background, with a teal wave below.</title>
+              <rect width="400" height="300" fill="#FDF4DA"/>
+              <circle cx="300" cy="86" r="38" fill="#FBBF24"/>
+              <path d="M0 236c50-12 100-12 150 0s100 12 150 0 75-10 100-5v69H0z" fill="#0F766E"/>
+              <path d="M60 262c7-4 14-4 21 0M250 268c7-4 14-4 21 0" fill="none" stroke="#FAF8F3" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="118" y="196" width="164" height="30" rx="2" fill="#0F766E" stroke="#1F2421" stroke-width="1.5"/>
+              <rect x="132" y="166" width="140" height="30" rx="2" fill="#FAF8F3" stroke="#1F2421" stroke-width="1.5"/>
+              <rect x="124" y="136" width="150" height="30" rx="2" fill="#FBBF24" stroke="#1F2421" stroke-width="1.5"/>
+              <path d="M140 176v10M150 176v10M140 146v10" stroke="#1F2421" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M150 128l110-26 4 12-110 26z" fill="#FAF8F3" stroke="#1F2421" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M260 102l14 2-10 10z" fill="#1F2421"/>
+            </svg>
+            <figcaption>Spot illustration, 4:3. One subject, flat fills, a thin ink line for detail, a wave at the base.</figcaption>
+          </figure>
+          <div>
+            <h3 style="margin-top:0">Always</h3>
+            <ul class="tl-small">
+              <li>Flat color fills from the brand palette. Pale tints for large background areas.</li>
+              <li>One clear focal subject, placed off-center, with generous empty space.</li>
+              <li>Thin ink lines, used sparingly for detail.</li>
+              <li>People with simple features, a range of ages, skin tones and abilities, doing real learning tasks.</li>
+              <li>Soft daylight mood: calm, hopeful, focused.</li>
+            </ul>
+            <h3>Never</h3>
+            <ul class="tl-small">
+              <li>Gradients, glows, drop shadows, 3D or glossy rendering.</li>
+              <li>Purple, neon or blue-tech color schemes.</li>
+              <li>Clichés such as glowing brains, lightbulbs, rockets, robots or graduation caps.</li>
+              <li>Words, letters or logos inside the image.</li>
+              <li>Emoji, mascots or cartoon exaggeration.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Image generator prompt</h3>
+        <p>Paste this into an image generator and replace the text in square brackets with your scene. It works best as written: keep the palette and the “avoid” line.</p>
+        <div class="g-example" data-name="illustration prompt" data-lang="Image generator prompt" data-copy-label="Copy prompt" data-no-source>
+          <div class="g-example__preview g-example__preview--paper">
+<p class="g-prompt" id="prompt-text">Flat editorial illustration in the style of a beautifully designed modern textbook. Subject: [describe one scene, for example: a teacher and two students looking at a map together at a classroom table].
+
+Style: simple geometric shapes with softly rounded corners, flat solid color fills, thin dark ink outlines used sparingly for detail, a faint paper-grain texture. One clear focal subject placed off-center, with generous empty space around it. A gentle horizontal wave or shoreline appears somewhere in the scene.
+
+Palette, strictly limited: deep teal #0F766E, warm gold #FBBF24, warm off-white paper #FAF8F3, soft charcoal ink #1F2421, pale teal #E8F2F0 and pale gold #FDF4DA for large background areas. No other colors except natural skin and hair tones.
+
+People: simplified features with no detailed faces, a mix of ages, skin tones, body types and abilities, in natural, relaxed poses, actively learning or teaching.
+
+Mood: calm, warm, hopeful and focused, in soft daylight.
+
+Avoid: gradients, glow, drop shadows, 3D rendering, glossy highlights, photorealism, neon, purple, blue tech gradients, text, letters, logos, watermarks, emoji, mascots, glowing brains, lightbulbs, rockets, robots, graduation caps, clutter, stock-photo poses.
+
+Format: [16:9 for page headers / 4:3 for cards / 1:1 for spot images].</p>
+          </div>
+          <script type="text/plain">
+Flat editorial illustration in the style of a beautifully designed modern textbook. Subject: [describe one scene, for example: a teacher and two students looking at a map together at a classroom table].
+
+Style: simple geometric shapes with softly rounded corners, flat solid color fills, thin dark ink outlines used sparingly for detail, a faint paper-grain texture. One clear focal subject placed off-center, with generous empty space around it. A gentle horizontal wave or shoreline appears somewhere in the scene.
+
+Palette, strictly limited: deep teal #0F766E, warm gold #FBBF24, warm off-white paper #FAF8F3, soft charcoal ink #1F2421, pale teal #E8F2F0 and pale gold #FDF4DA for large background areas. No other colors except natural skin and hair tones.
+
+People: simplified features with no detailed faces, a mix of ages, skin tones, body types and abilities, in natural, relaxed poses, actively learning or teaching.
+
+Mood: calm, warm, hopeful and focused, in soft daylight.
+
+Avoid: gradients, glow, drop shadows, 3D rendering, glossy highlights, photorealism, neon, purple, blue tech gradients, text, letters, logos, watermarks, emoji, mascots, glowing brains, lightbulbs, rockets, robots, graduation caps, clutter, stock-photo poses.
+
+Format: [16:9 for page headers / 4:3 for cards / 1:1 for spot images].
+          </script>
+        </div>
+
+        <h3>Subject ideas that fit the brand</h3>
+        <ul class="tl-small">
+          <li>A corporate trainer at a whiteboard sketching a simple flowchart, three colleagues seated around a low table, a wave pattern on the wall art.</li>
+          <li>An instructional designer at a tidy desk arranging paper cards into a sequence, a window showing a calm sea.</li>
+          <li>A teacher kneeling beside a student’s desk, both pointing at an open notebook, a shoreline mural behind them.</li>
+          <li>Hands placing the last piece of a simple jigsaw that shows waves, on a pale gold table.</li>
+        </ul>
+      </section>
+
+      <!-- ================= ARCHIVE ================= -->
+      <section id="archive" class="g-section" aria-labelledby="archive-h">
+        <h2 id="archive-h" class="tl-h2">Archive</h2>
+        <p>This kit grew from three early visual directions. We chose <strong>Calm and editorial</strong>. The other two are kept for reference only and shouldn’t be used in new work.</p>
+        <a class="tl-btn tl-btn--secondary" href="directions/index.html">See the original directions</a>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<footer class="g-footer">
+  <div class="g-wrap">
+    <img src="assets/logo-lockup.svg" alt="Tideline Learning Studio" width="158" height="48">
+    <span>Brand kit version 1.0 · December 2026 · Built from tokens.css</span>
+  </div>
+</footer>
+
+<p id="copy-status" class="g-visually-hidden" aria-live="polite"></p>
+<script src="guide.js"></script>
+</body>
+</html>
