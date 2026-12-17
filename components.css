@@ -317,3 +317,41 @@ select.tl-input {
   .tl-nav__links::-webkit-scrollbar { display: none; }
   .tl-nav__link { padding: var(--tl-space-3); }
 }
+
+/* =====================================================================
+   Temperature: thermometer readout and zone strip
+   ---------------------------------------------------------------------
+   For any lesson about temperature (food safety, science, weather).
+   Color follows the zone: cold blue, gold for the middle "danger zone",
+   hot red-orange. Always show the number and the zone name in text too.
+   Set the level from 0 to 1 with --tl-thermo-level, and a zone strip
+   band's width with flex-grow (for example, degrees covered).
+   ===================================================================== */
+.tl-temp { display: flex; align-items: flex-end; gap: var(--tl-space-4); }
+.tl-thermo { --tl-thermo-fill: var(--tl-hot); position: relative; flex: none; width: 32px; height: 168px; padding-bottom: 26px; box-sizing: content-box; }
+.tl-thermo__tube { position: absolute; left: 7px; right: 7px; top: 0; bottom: 20px; background: var(--tl-bg-raised); border: var(--tl-border-thick) solid var(--tl-text); border-bottom: 0; border-radius: var(--tl-radius-round) var(--tl-radius-round) 0 0; overflow: hidden; }
+.tl-thermo__fill { position: absolute; left: 3px; right: 3px; bottom: 0; height: calc(var(--tl-thermo-level, 0.5) * 100%); background: var(--tl-thermo-fill); border-radius: var(--tl-radius-round) var(--tl-radius-round) 0 0; transition: height var(--tl-duration-base) var(--tl-ease), background-color var(--tl-duration-base) var(--tl-ease); }
+.tl-thermo::after { content: ''; position: absolute; left: 0; bottom: 0; width: 32px; height: 32px; box-sizing: border-box; border-radius: var(--tl-radius-round); background: var(--tl-thermo-fill); border: var(--tl-border-thick) solid var(--tl-text); transition: background-color var(--tl-duration-base) var(--tl-ease); }
+.tl-thermo--cold { --tl-thermo-fill: var(--tl-cold); }
+.tl-thermo--danger { --tl-thermo-fill: var(--tl-accent); }
+.tl-thermo--danger .tl-thermo__fill { box-shadow: inset 0 2px 0 var(--tl-text); } /* Ink top edge: gold alone is under 3:1 on white */
+.tl-thermo--hot { --tl-thermo-fill: var(--tl-hot); }
+.tl-temp__value { display: block; font-family: var(--tl-font-heading); font-size: var(--tl-text-xl); font-weight: var(--tl-weight-semibold); line-height: 1; font-variant-numeric: tabular-nums; }
+.tl-temp__zone { display: inline-block; margin-top: var(--tl-space-2); padding: var(--tl-space-1) var(--tl-space-2); border-radius: var(--tl-radius-sm); font-size: var(--tl-text-sm); font-weight: var(--tl-weight-semibold); }
+.tl-temp__zone--cold { background: var(--tl-cold-tint); color: var(--tl-cold); }
+.tl-temp__zone--danger { background: var(--tl-danger-zone); color: var(--tl-text-on-gold); }
+.tl-temp__zone--hot { background: var(--tl-hot-tint); color: var(--tl-hot); }
+
+.tl-zones { position: relative; margin: 0; }
+.tl-zones__bar { position: relative; display: flex; height: 20px; border: var(--tl-border-hairline) solid var(--tl-border-control); border-radius: var(--tl-radius-sm); overflow: hidden; }
+.tl-zones__band { display: block; min-width: 0; }
+.tl-zones__band--cold { background: var(--tl-cold-tint); }
+.tl-zones__band--danger { background: var(--tl-danger-zone); border-left: var(--tl-border-hairline) solid var(--tl-border-control); border-right: var(--tl-border-hairline) solid var(--tl-border-control); }
+.tl-zones__band--hot { background: var(--tl-hot-tint); }
+.tl-zones__marker { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: var(--tl-radius-round); background: var(--tl-text); border: var(--tl-border-thick) solid var(--tl-bg-raised); }
+.tl-zones__labels { display: flex; margin-top: var(--tl-space-1); font-size: var(--tl-text-xs); font-weight: var(--tl-weight-semibold); letter-spacing: var(--tl-tracking-label); text-transform: uppercase; }
+.tl-zones__labels span { min-width: 0; text-align: center; white-space: nowrap; }
+.tl-zones__label--cold { color: var(--tl-cold); }
+.tl-zones__label--danger { color: var(--tl-text); }
+.tl-zones__label--hot { color: var(--tl-hot); }
+.tl-zones__caption { margin-top: var(--tl-space-2); font-size: var(--tl-text-sm); color: var(--tl-text); }

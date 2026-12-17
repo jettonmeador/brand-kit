@@ -41,6 +41,7 @@ It tests every visible text element for AA contrast, form control borders for 3:
 - Flat by default. **No drop shadows on cards or buttons.** Shadows (`--tl-shadow-md`/`-lg`) are only for menus, popovers and dialogs.
 - **No gradients, no purple or blue tech styling, no emoji as icons.** Use simple inline SVG line icons in `currentColor` if an icon is truly needed.
 - Gold is an accent: thin rules, the card top bar, the current nav item, highlights. Teal does the work: actions, links, selection.
+- Temperature colors (`--tl-cold`, `--tl-hot`, `--tl-danger-zone`) are only for lessons about temperature, always with a word or number. Use the Temperature components in `index.html` for thermometers and zone strips.
 - Charts use the `--tl-chart-*` tokens: teal for the main series, ink with a gold marker for the one highlighted series, muted grey for the rest. Label lines directly instead of using a legend. Every chart state needs a one-sentence text summary and a Show table button. Animate line drawing with `--tl-duration-scene`, which drops to 0 for reduced motion. See the Charts section of `index.html`.
 
 ## 5. Voice and tone

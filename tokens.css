@@ -35,6 +35,12 @@
   --tl-color-error-tint: #FCEFED;    /* Error and caution backgrounds */
   --tl-color-success: var(--tl-color-teal);
 
+  /* ---------- Color: temperature (cold and hot only, always with a word or number) ---------- */
+  --tl-color-cold: #1F5C99;          /* Muted steel blue. Cold things: fridges, freezing, cooling */
+  --tl-color-cold-tint: #E6EFF8;     /* Cold backgrounds only */
+  --tl-color-hot: #B83E0C;           /* Warm red-orange. Hot things: cooking, heating, hot holding */
+  --tl-color-hot-tint: #FCEDE4;      /* Hot backgrounds only */
+
   /* ---------- Color: roles (use these in components) ---------- */
   --tl-bg: var(--tl-color-paper);
   --tl-bg-raised: var(--tl-color-surface);
@@ -50,6 +56,13 @@
   --tl-border: var(--tl-color-rule);
   --tl-border-control: var(--tl-color-line-strong);
   --tl-focus: var(--tl-color-ink);
+
+  /* ---------- Color: temperature roles (thermometers, zone strips, tags) ---------- */
+  --tl-cold: var(--tl-color-cold);
+  --tl-cold-tint: var(--tl-color-cold-tint);
+  --tl-hot: var(--tl-color-hot);
+  --tl-hot-tint: var(--tl-color-hot-tint);
+  --tl-danger-zone: var(--tl-color-gold-tint); /* The middle band between cold and hot. Always labelled in text */
 
   /* ---------- Color: charts (roles for data visualization) ---------- */
   --tl-chart-primary: var(--tl-color-teal);          /* The main series, such as a world average */
