@@ -79,6 +79,7 @@
         <li><a href="#cards">Cards</a></li>
         <li><a href="#quiz">Quiz answer choices</a></li>
         <li><a href="#callouts">Callouts</a></li>
+        <li><a href="#temperature">Temperature</a></li>
         <li><a href="#forms">Form fields</a></li>
         <li><a href="#navigation">Navigation bar</a></li>
         <li class="g-toc__group">Guidance</li>
@@ -229,6 +230,41 @@
                 </ul></div></li>
             </ul>
 
+            <h3>Temperature</h3>
+            <p class="tl-small">For lessons about temperature only: cold blue for cold things, red-orange for hot things, gold tint for the middle band. Always paired with a word or a number. First used in Hot &amp; Cold: Food Safety Coach.</p>
+            <ul class="g-swatches">
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-cold)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Cold</div><code class="g-swatch__code">--tl-color-cold · <span data-hex="--tl-color-cold">#1F5C99</span></code>
+                <p class="g-swatch__role">Cold holding, fridges, freezing. Thermometer liquid at the cold end.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-cold on --tl-color-surface">Cold text on white <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-cold on --tl-color-paper">Cold text on paper <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-cold on --tl-color-cold-tint">Cold text on cold tint <span class="g-rating"></span></li>
+                  <li data-contrast="#FFFFFF on --tl-color-cold">White text on cold <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-cold-tint)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Cold tint</div><code class="g-swatch__code">--tl-color-cold-tint · <span data-hex="--tl-color-cold-tint">#E6EFF8</span></code>
+                <p class="g-swatch__role">Backgrounds for cold tags and the cold band of a zone strip.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink on --tl-color-cold-tint">Ink on tint <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-hot)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Hot</div><code class="g-swatch__code">--tl-color-hot · <span data-hex="--tl-color-hot">#B83E0C</span></code>
+                <p class="g-swatch__role">Cooking, heating, hot holding. Thermometer liquid at the hot end.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-hot on --tl-color-surface">Hot text on white <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-hot on --tl-color-paper">Hot text on paper <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-color-hot on --tl-color-hot-tint">Hot text on hot tint <span class="g-rating"></span></li>
+                  <li data-contrast="#FFFFFF on --tl-color-hot">White text on hot <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-hot-tint)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Hot tint</div><code class="g-swatch__code">--tl-color-hot-tint · <span data-hex="--tl-color-hot-tint">#FCEDE4</span></code>
+                <p class="g-swatch__role">Backgrounds for hot tags and the hot band of a zone strip.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-color-ink on --tl-color-hot-tint">Ink on tint <span class="g-rating"></span></li>
+                </ul></div></li>
+            </ul>
+
             <h3>Tints and feedback</h3>
             <ul class="g-swatches">
               <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-color-teal-tint)"></div><div class="g-swatch__info">
@@ -286,6 +322,17 @@
             --tl-color-gold-tint: #FDF4DA;
             --tl-color-error: #B3261E;
             --tl-color-error-tint: #FCEFED;
+
+            /* Temperature (lessons about temperature only, always with a word or number) */
+            color: var(--tl-cold);              /* cold blue */
+            background: var(--tl-cold-tint);
+            color: var(--tl-hot);               /* hot red-orange */
+            background: var(--tl-hot-tint);
+            background: var(--tl-danger-zone);  /* gold tint: the middle band */
+            --tl-color-cold: #1F5C99;
+            --tl-color-cold-tint: #E6EFF8;
+            --tl-color-hot: #B83E0C;
+            --tl-color-hot-tint: #FCEDE4;
           </script>
         </div>
 
@@ -641,6 +688,54 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- ================= TEMPERATURE ================= -->
+      <section id="temperature" class="g-section" aria-labelledby="temperature-h">
+        <h2 id="temperature-h" class="tl-h2">Temperature</h2>
+        <p class="tl-lead">A thermometer readout and a zone strip for any lesson about temperature. The liquid takes the color of its zone: cold blue, gold in the middle band, hot red-orange. Color is never the only signal: always show the number and the zone name.</p>
+        <div class="g-example" data-name="thermometer readout">
+          <div class="g-example__preview g-example__preview--paper">
+            <div class="g-row">
+              <div class="tl-temp">
+                <div class="tl-thermo tl-thermo--cold" style="--tl-thermo-level: 0.1" role="img" aria-label="Thermometer at 38°F, cold"><span class="tl-thermo__tube"><span class="tl-thermo__fill"></span></span></div>
+                <div><span class="tl-temp__value">38°F</span><span class="tl-temp__zone tl-temp__zone--cold">Cold</span></div>
+              </div>
+              <div class="tl-temp">
+                <div class="tl-thermo tl-thermo--danger" style="--tl-thermo-level: 0.45" role="img" aria-label="Thermometer at 90°F, danger zone"><span class="tl-thermo__tube"><span class="tl-thermo__fill"></span></span></div>
+                <div><span class="tl-temp__value">90°F</span><span class="tl-temp__zone tl-temp__zone--danger">Danger zone</span></div>
+              </div>
+              <div class="tl-temp">
+                <div class="tl-thermo tl-thermo--hot" style="--tl-thermo-level: 0.85" role="img" aria-label="Thermometer at 165°F, hot"><span class="tl-thermo__tube"><span class="tl-thermo__fill"></span></span></div>
+                <div><span class="tl-temp__value">165°F</span><span class="tl-temp__zone tl-temp__zone--hot">Hot</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g-example" data-name="zone strip">
+          <div class="g-example__preview">
+            <figure class="tl-zones" aria-label="Your answer, 46°F, sits in the danger zone, just above the 41°F cold limit.">
+              <div class="tl-zones__bar" aria-hidden="true">
+                <span class="tl-zones__band tl-zones__band--cold" style="flex-grow: 41"></span>
+                <span class="tl-zones__band tl-zones__band--danger" style="flex-grow: 94"></span>
+                <span class="tl-zones__band tl-zones__band--hot" style="flex-grow: 45"></span>
+                <span class="tl-zones__marker" style="left: 25.6%"></span>
+              </div>
+              <div class="tl-zones__labels" aria-hidden="true">
+                <span class="tl-zones__label--cold" style="flex-grow: 41; flex-basis: 0">Cold</span>
+                <span class="tl-zones__label--danger" style="flex-grow: 94; flex-basis: 0">Danger zone</span>
+                <span class="tl-zones__label--hot" style="flex-grow: 45; flex-basis: 0">Hot</span>
+              </div>
+              <figcaption class="tl-zones__caption">You: 46°F. Cold is 41°F and below; hot is 135°F and above.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <h3>Use it well</h3>
+        <ul class="tl-small">
+          <li>Use the temperature colors only for temperature. Teal still does the work for actions, links and selection.</li>
+          <li>Gold liquid gets an ink edge, because gold on white is under 3:1. The component does this for you.</li>
+          <li>For an answer the learner drags, use a slider with <code>role="slider"</code>, arrow keys (Shift for 10°), +1 and +10 buttons, and <code>aria-valuetext</code> in °F and °C. Hot &amp; Cold’s <code>js/thermo.js</code> is a working example.</li>
+        </ul>
       </section>
 
       <!-- ================= FORMS ================= -->
