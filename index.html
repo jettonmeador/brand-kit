@@ -73,6 +73,7 @@
         <li><a href="#type">Typography</a></li>
         <li><a href="#space">Space, radius, shadow</a></li>
         <li><a href="#motion">Motion and scroll stories</a></li>
+        <li><a href="#charts">Charts</a></li>
         <li class="g-toc__group">Components</li>
         <li><a href="#buttons">Buttons</a></li>
         <li><a href="#cards">Cards</a></li>
@@ -403,7 +404,7 @@
                   <tr><td><code>--tl-duration-fast</code></td><td>120ms</td><td>Hover and press states on buttons and links</td><td>0ms</td></tr>
                   <tr><td><code>--tl-duration-base</code></td><td>200ms</td><td>Small interface changes: menus, selected states</td><td>0ms</td></tr>
                   <tr><td><code>--tl-duration-fade</code></td><td>400ms</td><td>Opacity fades: a scene swapping, a part of an illustration appearing</td><td>Stays at 400ms</td></tr>
-                  <tr><td><code>--tl-duration-scene</code></td><td>1300ms</td><td>Illustration moves: a camera panning, a cloud drifting</td><td>0ms</td></tr>
+                  <tr><td><code>--tl-duration-scene</code></td><td>1300ms</td><td>Illustration moves: a camera panning, a cloud drifting. Also a chart line drawing itself forward</td><td>0ms</td></tr>
                   <tr><td><code>--tl-story-gap</code></td><td>50vh</td><td>Space between text cards in a scroll story, so one card leaves as the next arrives</td><td>No change</td></tr>
                 </tbody>
               </table>
@@ -427,6 +428,90 @@
         <div class="g-rules">
           <div><h3>Do</h3><ul class="tl-small"><li>Put looping animation inside <code>@media (prefers-reduced-motion: no-preference)</code>.</li><li>Under reduced motion, swap scenes with a <code>--tl-duration-fade</code> fade.</li><li>Change a scene when its text card is about a third of the way up the screen.</li></ul></div>
           <div><h3>Don’t</h3><ul class="tl-small"><li>Tie meaning to motion alone: every scene needs a text description.</li><li>Use bouncy or springy easing. Use <code>--tl-ease</code>.</li><li>Animate text or anything people are reading.</li></ul></div>
+        </div>
+      </section>
+
+      <!-- ================= CHARTS ================= -->
+      <section id="charts" class="g-section" aria-labelledby="charts-h">
+        <h2 id="charts-h" class="tl-h2">Charts</h2>
+        <p class="tl-lead">Charts follow the same calm rules as everything else. Teal carries the main series, ink and a gold marker pick out the one series the story is about, and everything else steps back into grey. Label lines directly instead of using a legend.</p>
+
+        <div class="g-example" data-name="chart colors" data-lang="CSS">
+          <div class="g-example__preview">
+            <svg class="g-chart" viewBox="0 0 560 240" role="img" aria-labelledby="g-chart-t">
+              <title id="g-chart-t">Example line chart: a main series in teal, a highlighted series in ink with a gold marker, and a comparison series in grey, each labelled at its end.</title>
+              <line x1="40" x2="440" y1="40" y2="40" style="stroke:var(--tl-chart-grid)"/>
+              <line x1="40" x2="440" y1="110" y2="110" style="stroke:var(--tl-chart-grid)"/>
+              <line x1="40" x2="440" y1="180" y2="180" style="stroke:var(--tl-chart-axis)"/>
+              <text x="32" y="44" text-anchor="end" class="g-chart__tick">100%</text>
+              <text x="32" y="114" text-anchor="end" class="g-chart__tick">50%</text>
+              <text x="32" y="184" text-anchor="end" class="g-chart__tick">0%</text>
+              <path d="M40 170 L120 160 L200 140 L280 105 L360 80 L440 70" fill="none" style="stroke:var(--tl-chart-other);stroke-width:2"/>
+              <path d="M40 176 L120 172 L200 155 L280 120 L360 90 L440 62" fill="none" style="stroke:var(--tl-chart-primary);stroke-width:3"/>
+              <path d="M40 178 L120 176 L200 170 L280 145 L360 118 L440 98" fill="none" style="stroke:var(--tl-chart-highlight);stroke-width:2.5"/>
+              <circle cx="440" cy="98" r="6" style="fill:var(--tl-chart-marker);stroke:var(--tl-chart-highlight);stroke-width:2"/>
+              <line x1="444" x2="452" y1="70" y2="70" style="stroke:var(--tl-chart-grid)"/>
+              <text x="456" y="60" class="g-chart__label" style="fill:var(--tl-chart-primary)">Main series</text>
+              <text x="456" y="78" class="g-chart__label" style="fill:var(--tl-chart-label-other)">Comparison</text>
+              <text x="456" y="103" class="g-chart__label" style="fill:var(--tl-chart-highlight)">Highlighted</text>
+              <text x="40" y="204" class="g-chart__tick">Every chart state also gets a one-sentence summary and a Show table button.</text>
+            </svg>
+            <ul class="g-swatches">
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-chart-primary)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Main series</div><code class="g-swatch__code">--tl-chart-primary · teal</code>
+                <p class="g-swatch__role">The series the whole chart is about, such as a world average. Also its label.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-chart-primary on --tl-color-paper">Line or label on paper <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-chart-highlight)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Highlighted series</div><code class="g-swatch__code">--tl-chart-highlight · ink</code>
+                <p class="g-swatch__role">The one series the current step is about. Also its label.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-chart-highlight on --tl-color-paper">Line or label on paper <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-chart-marker)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Marker</div><code class="g-swatch__code">--tl-chart-marker · gold</code>
+                <p class="g-swatch__role">A dot on the highlighted series' latest value. Always with an ink outline, never as text.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-chart-highlight on --tl-chart-marker">Ink outline on gold <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-chart-other)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Comparison series</div><code class="g-swatch__code">--tl-chart-other · line strong</code>
+                <p class="g-swatch__role">Other lines and dots. Their labels use <code>--tl-chart-label-other</code> (muted ink), because line strong is not for text.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-chart-other on --tl-color-paper">Line on paper <span class="g-rating"></span></li>
+                  <li data-contrast="--tl-chart-label-other on --tl-color-paper">Label on paper <span class="g-rating"></span></li>
+                </ul></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-chart-grid)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Grid</div><code class="g-swatch__code">--tl-chart-grid · rule</code>
+                <p class="g-swatch__role">Gridlines and leader lines. Decorative only.</p></div></li>
+              <li class="g-swatch"><div class="g-swatch__chip" style="background:var(--tl-chart-axis)"></div><div class="g-swatch__info">
+                <div class="g-swatch__name">Axis</div><code class="g-swatch__code">--tl-chart-axis · muted ink</code>
+                <p class="g-swatch__role">Tick labels and the baseline.</p>
+                <ul class="g-swatch__checks">
+                  <li data-contrast="--tl-chart-axis on --tl-color-paper">Ticks on paper <span class="g-rating"></span></li>
+                </ul></div></li>
+            </ul>
+            <h3>Motion</h3>
+            <p class="tl-small">Animate a line drawing itself forward with <b>--tl-duration-scene</b> (see <a href="#motion">Motion and scroll stories</a>). It drops to 0ms when someone asks for reduced motion, so read it from CSS rather than hard-coding a duration in JavaScript.</p>
+          </div>
+          <script type="text/plain">
+            .chart-main      { stroke: var(--tl-chart-primary); stroke-width: 3; }
+            .chart-highlight { stroke: var(--tl-chart-highlight); stroke-width: 2.5; }
+            .chart-other     { stroke: var(--tl-chart-other); stroke-width: 2; }
+            .chart-marker    { fill: var(--tl-chart-marker); stroke: var(--tl-chart-highlight); stroke-width: 2; }
+            .chart-grid      { stroke: var(--tl-chart-grid); }
+            .chart-tick      { fill: var(--tl-chart-axis); font-size: var(--tl-text-xs); }
+            .chart-label--other { fill: var(--tl-chart-label-other); }
+
+            /* In JavaScript: a duration that respects reduced motion */
+            const ms = parseFloat(getComputedStyle(document.documentElement)
+              .getPropertyValue('--tl-duration-scene'));
+          </script>
+        </div>
+        <div class="g-rules">
+          <div><h3>Do</h3><ul class="tl-small"><li>Label lines directly at their ends. Nudge labels apart so they never overlap.</li><li>Give every chart state a one-sentence text summary and a Show table button.</li><li>Mark each estimate with a dot, and use a dashed line where estimates are far apart.</li><li>Highlight one series at a time.</li></ul></div>
+          <div><h3>Don’t</h3><ul class="tl-small"><li>Use a legend when direct labels fit.</li><li>Use more than one highlight color, or color as the only way to tell series apart.</li><li>Put text in gold, or use line strong for labels.</li><li>Add gradients, 3D effects or drop shadows to chart marks.</li></ul></div>
         </div>
       </section>
 

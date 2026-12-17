@@ -51,6 +51,15 @@
   --tl-border-control: var(--tl-color-line-strong);
   --tl-focus: var(--tl-color-ink);
 
+  /* ---------- Color: charts (roles for data visualization) ---------- */
+  --tl-chart-primary: var(--tl-color-teal);          /* The main series, such as a world average */
+  --tl-chart-highlight: var(--tl-color-ink);         /* The one series the story is about */
+  --tl-chart-marker: var(--tl-color-gold);           /* Marker on the highlighted series. Always give it an ink outline */
+  --tl-chart-other: var(--tl-color-line-strong);     /* Comparison series lines and dots. Not for text */
+  --tl-chart-label-other: var(--tl-color-ink-muted); /* Text labels for comparison series */
+  --tl-chart-grid: var(--tl-color-rule);             /* Gridlines and leader lines */
+  --tl-chart-axis: var(--tl-color-ink-muted);        /* Axis text and the baseline */
+
   /* ---------- Type: families ---------- */
   --tl-font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
   --tl-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -125,7 +134,7 @@
   --tl-duration-fast: 120ms;
   --tl-duration-base: 200ms;
   --tl-duration-fade: 400ms;  /* Gentle opacity fades. Kept under reduced motion: a fade is the calm alternative to movement */
-  --tl-duration-scene: 1300ms; /* Illustration moves: camera pans, drifting shapes. Off under reduced motion */
+  --tl-duration-scene: 1300ms; /* Illustration moves (camera pans, drifting shapes) and chart lines drawing themselves. Off under reduced motion */
   --tl-ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* ---------- Layout ---------- */
