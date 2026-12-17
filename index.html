@@ -72,6 +72,7 @@
         <li><a href="#color">Color</a></li>
         <li><a href="#type">Typography</a></li>
         <li><a href="#space">Space, radius, shadow</a></li>
+        <li><a href="#motion">Motion and scroll stories</a></li>
         <li class="g-toc__group">Components</li>
         <li><a href="#buttons">Buttons</a></li>
         <li><a href="#cards">Cards</a></li>
@@ -315,6 +316,7 @@
             <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-lg</b>24px · Fraunces 600<br>.tl-h4</div><div class="g-type-sample tl-h4" style="margin:0">Why recall isn’t enough</div></div>
             <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-md</b>20px · Inter 400<br>.tl-lead</div><div class="g-type-sample tl-lead" style="margin:0">A short introduction that sets up the lesson in one or two sentences.</div></div>
             <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-base</b>17px · Inter 400<br>body</div><div class="g-type-sample tl-body">Body copy is set at 17px with a 1.65 line height and a line length of about 34em, so long lessons stay easy to read.</div></div>
+            <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-reading</b>18px · Inter 400<br>young readers</div><div class="g-type-sample tl-body" style="font-size:var(--tl-text-reading)">Lessons for learners in grades 3 to 8 set body copy at 18px or larger, so short sentences stay easy to follow.</div></div>
             <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-sm</b>14px · Inter 400–600<br>.tl-small</div><div class="g-type-sample tl-small">Captions, hints, metadata such as “25 min · Instructional designers”.</div></div>
             <div class="g-type-row"><div class="g-type-meta"><b>--tl-text-xs</b>12px · Inter 600 caps<br>.tl-label</div><div class="g-type-sample"><span class="tl-label">Module 3 · Assessment design</span></div></div>
           </div>
@@ -331,7 +333,7 @@
           </script>
         </div>
         <div class="g-rules">
-          <div><h3>Do</h3><ul class="tl-small"><li>Use sentence case for every heading and button.</li><li>Use the teal italic <code>&lt;em&gt;</code> once per page at most, for the key phrase.</li><li>Keep body lines between 45 and 75 characters.</li></ul></div>
+          <div><h3>Do</h3><ul class="tl-small"><li>Use sentence case for every heading and button.</li><li>Use the teal italic <code>&lt;em&gt;</code> once per page at most, for the key phrase.</li><li>Keep body lines between 45 and 75 characters.</li><li>Use <code>--tl-text-reading</code> (18px) or larger for body copy in lessons for children.</li></ul></div>
           <div><h3>Don’t</h3><ul class="tl-small"><li>Set body text in Fraunces or headings in Inter bold.</li><li>Use type smaller than 14px for anything people must read, except legal fine print.</li><li>Write in all capitals, except short labels.</li></ul></div>
         </div>
       </section>
@@ -384,6 +386,47 @@
               box-shadow: var(--tl-shadow-md);   /* it floats, so it gets a shadow */
             }
           </script>
+        </div>
+      </section>
+
+      <!-- ================= MOTION ================= -->
+      <section id="motion" class="g-section" aria-labelledby="motion-h">
+        <h2 id="motion-h" class="tl-h2">Motion and scroll stories</h2>
+        <p class="tl-lead">Motion is gentle and always optional. Interface changes are quick. Illustrations may move slowly to show a process, but when someone asks for reduced motion, scenes hold still and change with a short fade instead.</p>
+
+        <div class="g-example" data-name="motion tokens" data-lang="CSS">
+          <div class="g-example__preview">
+            <div class="g-table-wrap">
+              <table class="g-table">
+                <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use it for</th><th scope="col">With reduced motion</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--tl-duration-fast</code></td><td>120ms</td><td>Hover and press states on buttons and links</td><td>0ms</td></tr>
+                  <tr><td><code>--tl-duration-base</code></td><td>200ms</td><td>Small interface changes: menus, selected states</td><td>0ms</td></tr>
+                  <tr><td><code>--tl-duration-fade</code></td><td>400ms</td><td>Opacity fades: a scene swapping, a part of an illustration appearing</td><td>Stays at 400ms</td></tr>
+                  <tr><td><code>--tl-duration-scene</code></td><td>1300ms</td><td>Illustration moves: a camera panning, a cloud drifting</td><td>0ms</td></tr>
+                  <tr><td><code>--tl-story-gap</code></td><td>50vh</td><td>Space between text cards in a scroll story, so one card leaves as the next arrives</td><td>No change</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <script type="text/plain">
+            /* A scroll story: a sticky scene with text cards scrolling past */
+            .story-step { padding: calc(var(--tl-story-gap) / 2) 0; }
+            .scene-part {
+              opacity: 0;
+              transition: opacity var(--tl-duration-fade) var(--tl-ease);
+            }
+            .scene-cloud {
+              transition: transform var(--tl-duration-scene) var(--tl-ease); /* 0ms under reduced motion */
+            }
+            @media (prefers-reduced-motion: no-preference) {
+              .scene-wave { animation: drift 9s ease-in-out infinite alternate; } /* loops only when motion is welcome */
+            }
+          </script>
+        </div>
+        <div class="g-rules">
+          <div><h3>Do</h3><ul class="tl-small"><li>Put looping animation inside <code>@media (prefers-reduced-motion: no-preference)</code>.</li><li>Under reduced motion, swap scenes with a <code>--tl-duration-fade</code> fade.</li><li>Change a scene when its text card is about a third of the way up the screen.</li></ul></div>
+          <div><h3>Don’t</h3><ul class="tl-small"><li>Tie meaning to motion alone: every scene needs a text description.</li><li>Use bouncy or springy easing. Use <code>--tl-ease</code>.</li><li>Animate text or anything people are reading.</li></ul></div>
         </div>
       </section>
 

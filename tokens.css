@@ -60,6 +60,7 @@
   --tl-text-xs: 0.75rem;     /* 12px  Fine print, legal */
   --tl-text-sm: 0.875rem;    /* 14px  Labels, metadata, captions */
   --tl-text-base: 1.0625rem; /* 17px  Body copy */
+  --tl-text-reading: 1.125rem; /* 18px  Body copy for young readers (grades 3-8). The minimum for children's lessons */
   --tl-text-md: 1.25rem;     /* 20px  Lead paragraph, quiz question */
   --tl-text-lg: 1.5rem;      /* 24px  H4, card title */
   --tl-text-xl: 2rem;        /* 32px  H3 */
@@ -123,16 +124,20 @@
   /* ---------- Motion ---------- */
   --tl-duration-fast: 120ms;
   --tl-duration-base: 200ms;
+  --tl-duration-fade: 400ms;  /* Gentle opacity fades. Kept under reduced motion: a fade is the calm alternative to movement */
+  --tl-duration-scene: 1300ms; /* Illustration moves: camera pans, drifting shapes. Off under reduced motion */
   --tl-ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* ---------- Layout ---------- */
   --tl-width-content: 72rem; /* 1152px max page width */
   --tl-width-text: 42rem;    /* Long-form reading column */
+  --tl-story-gap: 50vh;      /* Space between text cards in a scroll story: about half a screen */
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --tl-duration-fast: 0ms;
     --tl-duration-base: 0ms;
+    --tl-duration-scene: 0ms;
   }
 }
